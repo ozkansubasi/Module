@@ -137,7 +137,7 @@ const yakin = (a, b) => Math.abs(a - b) < 1e-6;
   const darphane = s.kayit.isaretler.find(i => i.el && i.el.classList.contains('nmh-darphane'));
   check('darphane işareti adıyla', darphane && darphane.el.querySelector('.nmh-ad').textContent === 'Attaea');
   const kentler = s.kayit.isaretler.filter(i => i.el && i.el.classList.contains('nmh-kent'));
-  check('önemli kentler eklenir (130, darphaneye 8 km yakınlar hariç)', kentler.length > 100 && kentler.length <= 130, kentler.length);
+  check('önemli kentler eklenir (141, darphaneye 8 km yakınlar hariç)', kentler.length > 100 && kentler.length <= 141, kentler.length);
   check('kentler önce gizli (yerleşimi idle belirler)', kentler.every(k => k.el.classList.contains('nmh-gizli')));
   check('idle dinleyicisi kurulur', typeof s.kayit.dinleyici.idle === 'function');
   const bolge = s.kayit.isaretler.filter(i => i.el && i.el.classList.contains('nmh-bolge'));

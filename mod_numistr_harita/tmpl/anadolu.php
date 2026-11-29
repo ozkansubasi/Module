@@ -585,7 +585,7 @@ function startMapLogic() {
         { name: "Hierapolis", lat: 37.925, lng: 29.126, desc: "Kutsal şehir ve kaplıca merkezi", descEn: "Sacred city and spa center" }, 
         { name: "Laodikeia", lat: 37.835, lng: 29.108, desc: "Yedi Kilise'den biri", descEn: "One of the Seven Churches" }, 
         { name: "Kolossai", lat: 37.785, lng: 29.261, desc: "Koloseliler mektubunun yazıldığı şehir", descEn: "City where Epistle to Colossians was written" }, 
-        { name: "Apameia", lat: 38.517, lng: 30.158, desc: "Frigya'nın önemli ticaret merkezi", descEn: "Important trading center of Phrygia" }, 
+        { name: "Apameia", lat: 38.068, lng: 30.169, desc: "Frigya'nın önemli ticaret merkezi", descEn: "Important trading center of Phrygia" }, 
         { name: "Ankyra", lat: 39.920, lng: 32.854, desc: "Galatya'nın başkenti, günümüz Türkiye'nin başkenti", descEn: "Capital of Galatia, modern capital of Turkey" }, 
         { name: "Pessinus", lat: 39.336, lng: 31.577, desc: "Kybele kültünün merkezi", descEn: "Center of the cult of Cybele" }, 
         { name: "Tavium", lat: 39.897, lng: 35.178, desc: "Galatya'nın doğu kabilesinin merkezi", descEn: "Center of the eastern tribe of Galatia" }, 
@@ -681,7 +681,7 @@ function startMapLogic() {
         { name: "Prusias ad Hypium", lat: 40.800, lng: 31.800, desc: "Düzce Konuralp, Roma dönemi önemli kenti", descEn: "Duzce Konuralp, important city of Roman period" }, 
         { name: "Apameia Myrleia", lat: 40.417, lng: 28.867, desc: "Mudanya yakınlarında antik kent", descEn: "Ancient city near Mudanya" }, 
         // Pamfilya Ek Darphaneleri 
-        { name: "Sillyon", lat: 36.950, lng: 30.800, desc: "Akropolis ve stadyumu ile önemli Pamfilya kenti", descEn: "Important Pamphylian city with acropolis and stadium" }, 
+        { name: "Sillyon", lat: 36.991, lng: 30.987, desc: "Akropolis ve stadyumu ile önemli Pamfilya kenti", descEn: "Important Pamphylian city with acropolis and stadium" }, 
         // Kilikya Ek Darphaneleri 
         { name: "Seleukeia", lat: 36.400, lng: 33.933, desc: "Silifke, önemli Helenistik ve Roma kenti", descEn: "Silifke, important Hellenistic and Roman city" }, 
         { name: "Soloi", lat: 36.750, lng: 34.533, desc: "Mersin-Viranşehir, liman kenti", descEn: "Mersin-Viransehir, port city" }, 
@@ -706,6 +706,18 @@ function startMapLogic() {
         { name: "Aigai", lat: 38.883, lng: 27.100, desc: "Aiol Birliği'nin 12 kentinden biri", descEn: "One of 12 cities of Aeolian League" }, 
         { name: "Myrina", lat: 38.950, lng: 27.050, desc: "Aliağa yakınlarında Aiol liman kenti", descEn: "Aeolian port city near Aliaga" }, 
         { name: "Grynion", lat: 38.900, lng: 27.017, desc: "Apollon tapınağı ile ünlü Aiol kenti", descEn: "Aeolian city famous for Temple of Apollo" } 
+        // Katalog girişi 2026-12 darphaneleri (en az 10 tip; koordinat Pleiades noktası)
+        { name: "Germe", lat: 39.369, lng: 27.691, desc: "Misya'da sikke basmış antik kent", descEn: "Ancient city in Mysia that struck coins" }, 
+        { name: "Hadrianoi", lat: 39.906, lng: 28.999, desc: "Misya'da sikke basmış antik kent", descEn: "Ancient city in Mysia that struck coins" }, 
+        { name: "Atarneus", lat: 39.091, lng: 26.921, desc: "Misya'da sikke basmış antik kent", descEn: "Ancient city in Mysia that struck coins" }, 
+        { name: "Poimanenon", lat: 40.079, lng: 27.892, desc: "Misya'da sikke basmış antik kent", descEn: "Ancient city in Mysia that struck coins" }, 
+        { name: "Kebren", lat: 39.742, lng: 26.563, desc: "Troas'ta sikke basmış antik kent", descEn: "Ancient city in the Troad that struck coins" }, 
+        { name: "Neandreia", lat: 39.724, lng: 26.273, desc: "Troas'ta sikke basmış antik kent", descEn: "Ancient city in the Troad that struck coins" }, 
+        { name: "Gergis", lat: 39.898, lng: 26.609, desc: "Troas'ta sikke basmış antik kent", descEn: "Ancient city in the Troad that struck coins" }, 
+        { name: "Larisa Phrikonis", lat: 38.689, lng: 27.033, desc: "Aiolis'te sikke basmış antik kent", descEn: "Ancient city in Aeolis that struck coins" }, 
+        { name: "Nysa", lat: 37.903, lng: 28.145, desc: "Lidya'da sikke basmış antik kent", descEn: "Ancient city in Lydia that struck coins" }, 
+        { name: "Herakleia (Latmos)", lat: 37.502, lng: 27.525, desc: "İyonya'da sikke basmış antik kent", descEn: "Ancient city in Ionia that struck coins" }, 
+        { name: "Hierapolis Kastabala", lat: 37.176, lng: 36.187, desc: "Kilikya'da sikke basmış antik kent", descEn: "Ancient city in Cilicia that struck coins" }, 
     ]; 
 
  

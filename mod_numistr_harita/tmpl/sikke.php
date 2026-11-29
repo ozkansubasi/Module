@@ -5,7 +5,7 @@
  *
  * Sikke detay sayfasının darphane haritası (modül #130, YOOtheme "Sikke Layout" şablonları). 1.1.0 (C14, 16 Kas 2026):
  *  - Sikkenin darphanesi vurgulu işaret + adıyla; tıklanınca en yakın darphane kaydının özeti ve yazı bağlantısı.
- *  - Bölgelerin önemli antik kentleri (130; uygulamanın `assets/data/ancient_major_cities.json` dosyasıyla aynı veri,
+ *  - Bölgelerin önemli antik kentleri (141; uygulamanın `assets/data/ancient_major_cities.json` dosyasıyla aynı veri,
  *    `data/ancient_major_cities.json`). Adlar birbirinin üstüne binmez; tıklanınca en yakın yerleşim kaydı (5 km)
  *    özet + yazı bağlantısıyla açılır. Kayıtlar Antik Harita sayfasıyla aynı uçtan gelir (`/v1/locations`).
  *  - Google Maps yalnız harita görünür alana yaklaşınca yüklenir (her yükleme ücretli kalem).

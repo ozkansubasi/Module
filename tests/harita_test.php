@@ -102,7 +102,7 @@ namespace {
 
     // Kentler: modüldeki veri = uygulamanın listesi = Antik Harita sayfasındaki liste (tek kaynak, C14 c)
     $modulVeri = json_decode(file_get_contents(__DIR__ . '/../mod_numistr_harita/data/ancient_major_cities.json'), true);
-    check('kentler: modül verisi 130 kent', is_array($modulVeri) && count($modulVeri) === 130);
+    check('kentler: modül verisi 141 kent (29 Kas: +11 katalog girişi darphanesi)', is_array($modulVeri) && count($modulVeri) === 141);
     preg_match('/var VERI = (\{.*?\});/s', $c, $m);
     $gomulu = isset($m[1]) ? json_decode($m[1], true) : null;
     $bekle = array_map(function ($k) { return array($k['name'], round($k['lat'], 3), round($k['lng'], 3)); }, (array) $modulVeri);
