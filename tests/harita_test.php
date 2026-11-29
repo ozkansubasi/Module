@@ -133,7 +133,16 @@ namespace {
     @rmdir($gecici . '/data');
     @rmdir($gecici . '/tmpl');
     @rmdir($gecici);
-    check('kentler: veri okunamazsa boş listeyle çizer', strpos($c2, 'var VERI = {"cities":[]};') !== false);
+    check('kentler: veri okunamazsa boş listeyle çizer', strpos($c2, 'var VERI = {"cities":[],"approx":{}};') !== false);
+
+    // 1.4.0: Barrington Atlas'ta kesin yeri olmayan darphanelere "yakınları · kaynak doğrulanamadı" rozeti
+    $yak = json_decode(file_get_contents(__DIR__ . '/../mod_numistr_harita/data/yaklasik_konum.json'), true);
+    $yakGecerli = is_array($yak) && $yak && !array_filter(array_keys($yak), fn($k) => !preg_match('/^[a-z0-9_]{2,60}$/', $k))
+        && !array_filter($yak, fn($g) => empty($g['tr']) || empty($g['en']));
+    check('rozet: yaklaşık konum verisi geçerli (nomisma kimliği → tr/en)', $yakGecerli, is_array($yak) ? count($yak) . ' kayıt' : 'okunamadı');
+    check('rozet: sayfaya gömülü ve darphane satırından okunuyor', is_array($gomulu) && isset($gomulu['approx']) && count((array) $gomulu['approx']) === count((array) $yak)
+        && strpos($c, "satirOge(['Darphane', 'Mint'])") !== false && strpos($c, 'nmh-yaklasik') !== false);
+    check('rozet: metin TR ve EN', strpos($c, 'Yakınları · kaynak doğrulanamadı') !== false && strpos($c, 'Nearby · source not verified') !== false);
 
     // ---- Anadolu haritası
     $c = bas(array('harita' => 'anadolu', 'api_key' => 'TEST_anahtar-1'));

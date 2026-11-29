@@ -35,8 +35,21 @@ if (is_array($liste)) {
     }
 }
 
+// 1.4.0: Barrington Atlas'ta kesin yeri olmayan darphaneler (nomisma kimliği → gerekçe TR/EN). Sayfada "yakınları ·
+// kaynak doğrulanamadı" rozeti. Üretim: scripts/katalog/darphane_eksik/darphane_konum_denetimi.py (kullanıcı kararı 29 Kas).
+$yaklasik = array();
+$kaynakY  = @file_get_contents(__DIR__ . '/../data/yaklasik_konum.json');
+$listeY   = is_string($kaynakY) ? json_decode($kaynakY, true) : null;
+if (is_array($listeY)) {
+    foreach ($listeY as $kimlik => $g) {
+        if (is_string($kimlik) && preg_match('/^[a-z0-9_]{2,60}$/', $kimlik) && isset($g['tr'], $g['en'])) {
+            $yaklasik[$kimlik] = array('tr' => (string) $g['tr'], 'en' => (string) $g['en']);
+        }
+    }
+}
+
 $veri = (string) json_encode(
-    array('cities' => $kentler),
+    array('cities' => $kentler, 'approx' => (object) $yaklasik),
     JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
 );
 ?>
@@ -64,8 +77,11 @@ $veri = (string) json_encode(
 .nmh-sikke .nmh-gm-satir{margin:8px 0 0;text-align:right}
 .nmh-sikke .nmh-gm{font-size:13px;font-weight:600;color:#8a5f1a}
 .nmh-sikke .nmh-pro{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:9px;background:#b7791f;color:#fcf5ed;font-size:10px;line-height:1.6;letter-spacing:.06em;vertical-align:1px}
+.nmh-sikke .nmh-yaklasik{margin:0 0 8px;font-size:13px;line-height:1.45;color:#5d4037}
+.nmh-sikke .nmh-rozet{display:inline-block;margin-right:6px;padding:2px 9px;border-radius:10px;background:#fdecc8;border:1px solid #d9a441;color:#7b5307;font-size:12px;font-weight:600}
 .nmh-sikke .nmh-kapat{position:absolute;top:4px;right:4px;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;color:#6d4c41;font-size:22px;line-height:1}
 </style>
+<p class="nmh-yaklasik" hidden><span class="nmh-rozet"></span><span class="nmh-yaklasik-not"></span></p>
 <div id="single-mint-map" data-key="<?php echo $h($anahtar); ?>"><div class="nmh-yer"></div></div>
 <p class="nmh-gm-satir" hidden><a id="nmh-gm" class="nmh-gm" data-pro="<?php echo empty($proMu) ? '0' : '1'; ?>"></a></p>
 <script>
@@ -82,11 +98,13 @@ $veri = (string) json_encode(
     var T = EN ? {
         harita: 'Mint map', yukleniyor: 'Loading the map…', hata: 'The map cannot be loaded right now.',
         darphane: 'Mint', kent: 'Ancient city', ozetYukleniyor: 'Loading…', bag: 'Open article', kapat: 'Close',
-        gm: 'Show on Google Maps', gmPro: 'Available with PRO', fiyat: '/en/plans'
+        gm: 'Show on Google Maps', gmPro: 'Available with PRO', fiyat: '/en/plans',
+        yaklasik: 'Nearby · source not verified'
     } : {
         harita: 'Darphane haritası', yukleniyor: 'Harita yükleniyor…', hata: 'Harita şu anda yüklenemiyor.',
         darphane: 'Darphane', kent: 'Antik kent', ozetYukleniyor: 'Yükleniyor…', bag: 'Makaleyi aç', kapat: 'Kapat',
-        gm: 'Google Haritalar\'da göster', gmPro: 'PRO üyelikle', fiyat: '/tr/abonelikler'
+        gm: 'Google Haritalar\'da göster', gmPro: 'PRO üyelikle', fiyat: '/tr/abonelikler',
+        yaklasik: 'Yakınları · kaynak doğrulanamadı'
     };
     // [EN ad, TR ad, enlem, boylam, bölge sayfası kısa adı (sikke adresindeki)]
     var BOLGELER = [
@@ -108,7 +126,7 @@ $veri = (string) json_encode(
     KAP.setAttribute('role', 'region');
     KAP.setAttribute('aria-label', T.harita);
 
-    function satir(etiketler) {
+    function satirOge(etiketler) {
         var basliklar = document.querySelectorAll('.el-title');
         var i, j, t, oge;
         for (j = 0; j < 2; j++) {           // önce birebir eşleşme, sonra içerme
@@ -116,11 +134,16 @@ $veri = (string) json_encode(
                 t = basliklar[i].textContent.trim();
                 if (etiketler.some(function (e) { return j === 0 ? t === e : t.indexOf(e) !== -1; })) {
                     oge = basliklar[i].closest('.el-item');
-                    if (oge && oge.querySelector('.el-content')) { return oge.querySelector('.el-content').textContent.trim(); }
+                    if (oge && oge.querySelector('.el-content')) { return oge.querySelector('.el-content'); }
                 }
             }
         }
-        return '';
+        return null;
+    }
+
+    function satir(etiketler) {
+        var oge = satirOge(etiketler);
+        return oge ? oge.textContent.trim() : '';
     }
 
     function km(a1, o1, a2, o2) {
@@ -168,6 +191,21 @@ $veri = (string) json_encode(
         KAP.style.display = 'none';      // koordinat yoksa boş 400 px kutu bırakma
         return;
     }
+
+    // 1.4.0: darphanenin Barrington Atlas'taki yeri kesin değilse rozet (kimlik: sayfadaki nomisma.org/id/ bağlantısı)
+    (function () {
+        if (typeof document.querySelector !== 'function') { return; }
+        var satirD = satirOge(['Darphane', 'Mint']);
+        var bag = satirD ? satirD.querySelector('a[href*="nomisma.org/id/"]') : null;
+        var href = (bag && bag.getAttribute && bag.getAttribute('href')) || '';
+        var kimlik = (href.split('/id/')[1] || '').replace(/[\/?#].*$/, '').toLowerCase();
+        var g = kimlik && VERI.approx && Object.prototype.hasOwnProperty.call(VERI.approx, kimlik) ? VERI.approx[kimlik] : null;
+        var kutu = document.querySelector('.nmh-sikke .nmh-yaklasik');
+        if (!g || !kutu) { return; }
+        kutu.querySelector('.nmh-rozet').textContent = T.yaklasik;
+        kutu.querySelector('.nmh-yaklasik-not').textContent = g[DIL] || '';
+        kutu.hidden = false;
+    })();
     yer.textContent = T.yukleniyor;
 
     // "Google Haritalar'da göster": PRO'da darphane koordinatı, ücretsizde PRO rozetiyle fiyat sayfası (uygulamayla aynı kural)
