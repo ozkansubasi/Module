@@ -47,7 +47,7 @@ function el(tag) {
   return e;
 }
 
-function sayfa({ lang = 'tr', yol = '/tr/anatolian-coins/aeolis-coins/1-x', satirlar = {}, gozcu = false, google = true, genislik, fetch, gm } = {}) {
+function sayfa({ lang = 'tr', yol = '/tr/anatolian-coins/aeolis-coins/1-x', satirlar = {}, gozcu = false, google = true, genislik, fetch, gm, darphaneUri } = {}) {
   const kap = el('div');
   let gmA = null;
   if (gm !== undefined) { const p = el('p'); p.hidden = true; gmA = el('a'); gmA.setAttribute('data-pro', gm); p.appendChild(gmA); }
@@ -60,6 +60,10 @@ function sayfa({ lang = 'tr', yol = '/tr/anatolian-coins/aeolis-coins/1-x', sati
     b.textContent = '  ' + t + ' ';
     const icerik = el('div');
     icerik.textContent = v;
+    if (darphaneUri && (t === 'Darphane' || t === 'Mint')) {   // 1.4.0: darphane satırındaki nomisma bağlantısı
+      const a = el('a'); a.setAttribute('href', darphaneUri);
+      icerik.querySelector = q => (q.indexOf('nomisma.org/id/') !== -1 ? a : null);
+    }
     const oge = el('div');
     oge.querySelector = s => (s === '.el-content' ? icerik : null);
     b.closest = s => (s === '.el-item' ? oge : null);
@@ -92,7 +96,9 @@ function sayfa({ lang = 'tr', yol = '/tr/anatolian-coins/aeolis-coins/1-x', sati
   if (gozcu) {
     window.IntersectionObserver = function (cb) { kayit.gozcuCb = cb; this.observe = () => {}; this.disconnect = () => {}; };
   }
+  const kutu = el('p'); kutu.hidden = true;   // 1.4.0: "yakınları · kaynak doğrulanamadı" kutusu
   window.document = {
+    querySelector: q => (q === '.nmh-sikke .nmh-yaklasik' ? kutu : null),
     documentElement: { lang },
     getElementById: id => (id === 'single-mint-map' ? kap : (id === 'nmh-gm' ? gmA : null)),
     querySelectorAll: s => (s === '.el-title' ? basliklar : []),
@@ -102,7 +108,7 @@ function sayfa({ lang = 'tr', yol = '/tr/anatolian-coins/aeolis-coins/1-x', sati
   };
   window.window = window;
   vm.runInNewContext(SCRIPT, window);
-  return { kap, yer, eklenen, kayit, window, gmA };
+  return { kap, yer, eklenen, kayit, window, gmA, kutu };
 }
 const bekle = () => new Promise(r => setImmediate(r));
 const yakin = (a, b) => Math.abs(a - b) < 1e-6;
@@ -125,6 +131,21 @@ const yakin = (a, b) => Math.abs(a - b) < 1e-6;
     check('gm ücretsiz EN: /en/plans + EN metin', g.gmA.getAttribute('href') === '/en/plans' && g.gmA.textContent === 'Show on Google Maps');
     g = sayfa({ satirlar: { 'Darphane': 'sardes' }, gm: '1' });
     check('gm: koordinat yoksa satır gizli kalır', g.gmA.parentNode.hidden === true && !g.gmA.getAttribute('href'));
+  }
+
+  // 0b) 1.4.0: Barrington Atlas'ta kesin yeri olmayan darphanede rozet, kesin olanda yok
+  {
+    const satirlar = { 'Darphane': 'gambrium', 'Darphane Koordinatları': '39.250000,27.250000' };
+    let g = sayfa({ satirlar, darphaneUri: 'http://nomisma.org/id/gambrium' });
+    check('rozet: Gambreion (atlas karesi) kutusu görünür', g.kutu.hidden === false);
+    check('rozet: TR metin + gerekçe', g.kutu.querySelector('.nmh-rozet').textContent === 'Yakınları · kaynak doğrulanamadı'
+      && g.kutu.querySelector('.nmh-yaklasik-not').textContent.indexOf('Barrington') !== -1);
+    g = sayfa({ lang: 'en-gb', satirlar: { 'Mint': 'gambrium', 'Mint Coordinates': '39.250000,27.250000' }, darphaneUri: 'http://nomisma.org/id/gambrium' });
+    check('rozet: EN metin', g.kutu.hidden === false && g.kutu.querySelector('.nmh-rozet').textContent === 'Nearby · source not verified');
+    g = sayfa({ satirlar: { 'Darphane': 'perge', 'Darphane Koordinatları': '36.964466,30.853259' }, darphaneUri: 'http://nomisma.org/id/perge' });
+    check('rozet: Perge (kesin) kutusu gizli', g.kutu.hidden === true);
+    g = sayfa({ satirlar: { 'Darphane': 'gambrium' }, darphaneUri: 'http://nomisma.org/id/gambrium' });
+    check('rozet: koordinat yoksa harita da rozet de yok', g.kutu.hidden === true);
   }
 
   // 1) 14983: koordinat ters yazılmış (boylam,enlem) → düzeltilir; anahtar biçimli ad okunur hâle gelir
