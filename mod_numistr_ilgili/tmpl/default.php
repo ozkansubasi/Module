@@ -9,6 +9,7 @@
  *   kart     (aynı serinin yazıları: giriş görselli kart; görsel yoksa seri adıyla yer tutucu) |
  *   cta      (uygulama kartı: fotoğrafla tanıma) |
  *   video    (1.3.0: YouTube; tıklayana dek YouTube'a istek yok — küçük resim sitede, oynatıcı tıklayınca nocookie) |
+ *   atif     (1.5.0: alıntı ve kaynak gösterme kutusu + önerilen atıf; blog yazısı ve yerleşim sayfasının sonunda) |
  *   ust      (bolum=ust: seri rozeti, tarih, okuma süresi, dönem; bölge / yer / hükümdar çipleri; başlığın üstünde).
  */
 
@@ -124,6 +125,16 @@ endif;
                         <script type="application/ld+json"><?php echo json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>
                     <?php endif; ?>
                 <?php endforeach; ?>
+            </div>
+
+        <?php elseif ($blok['tur'] === 'atif') :
+            $o = $blok['ogeler'][0];
+            ?>
+            <div class="nmi-atif uk-text-small" style="border-left:3px solid #b8955a;padding:10px 14px;background:rgba(184,149,90,.07)">
+                <p class="uk-margin-remove"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_METIN')); ?></p>
+                <p class="uk-margin-small-top uk-margin-remove-bottom"><strong><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_ONERILEN')); ?>:</strong>
+                    <?php echo $h($o['metin']); ?> (<?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_ERISIM')); ?>)</p>
+                <p class="uk-margin-small-top uk-margin-remove-bottom"><a href="<?php echo $h($o['kosul']); ?>"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_AYRINTI')); ?></a></p>
             </div>
 
         <?php elseif ($blok['tur'] === 'cta') : ?>

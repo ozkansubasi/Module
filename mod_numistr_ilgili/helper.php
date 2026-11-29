@@ -269,6 +269,20 @@ class ModNumistrIlgiliHelper
         return $dil === 'en-GB' ? '/en/privacy-policy-gdpr' : '/tr/kvkk-ve-gizlilik-politikasi';
     }
 
+    /** Kullanım Koşulları §7 "Fikri Mülkiyet Hakları ve Alıntı" çapası (1.5.0; 29 Kas 2026 telif bildirimi). */
+    public static function kosulUrl($dil)
+    {
+        return $dil === 'en-GB' ? '/en/terms-of-use#copyright' : '/tr/kullanim-kosullari#telif-hakki';
+    }
+
+    /** Önerilen atıf (1.5.0): NumisTR, “Başlık”, https://… — erişim tarihini şablon ekler (sayfa önbelleğe girer). */
+    public static function atifMetni($baslik, $url)
+    {
+        $baslik = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $baslik)));
+
+        return 'NumisTR, “' . $baslik . '”, ' . trim((string) $url);
+    }
+
     /** 52 → "0:52", 125 → "2:05"; boş / sıfır → ''. */
     public static function sureYaz($sn)
     {
@@ -992,6 +1006,8 @@ class ModNumistrIlgiliHelper
         return array(
             'id'         => (int) $r->id,
             'catid'      => (int) $r->catid,
+            'baslik'     => trim((string) $r->title),
+            'dil'        => (string) $r->language,
             'kat_baslik' => trim((string) $r->kat_baslik),
             'kat_url'    => Route::_(RouteHelper::getCategoryRoute((int) $r->catid, (string) $r->language)),
             'tarih'      => (string) $r->publish_up,
@@ -1195,6 +1211,18 @@ class ModNumistrIlgiliHelper
             foreach ($adlar as $ad) {
                 $bloklar[] = self::blok('sikke', 'MOD_NUMISTR_ILGILI_HUKUMDARIN_SIKKELERI', $ad,
                     self::sikkeler(self::ALAN_HUKUMDAR, array($ad), $dil, 0, $limit));
+            }
+        }
+
+        // 1.5.0: alıntı ve kaynak gösterme kutusu, blog yazısı ve yerleşim sayfasının en sonunda (29 Kas 2026 telif bildirimi).
+        // İlgili blok olmayan yazıda da çıkar; modül bu yüzden boş kalmaz.
+        if ($blog || $tur === 'yerlesim') {
+            $ozet = $ozet ?? self::makaleOzet($id);
+
+            if ($ozet !== null && $ozet['baslik'] !== '') {
+                $url = Route::_(RouteHelper::getArticleRoute($id, $ozet['catid'], $ozet['dil']), false, Route::TLS_IGNORE, true);
+                $bloklar[] = self::blok('atif', 'MOD_NUMISTR_ILGILI_ATIF_BASLIK', '',
+                    array(array('metin' => self::atifMetni($ozet['baslik'], $url), 'kosul' => self::kosulUrl($dil))));
             }
         }
 

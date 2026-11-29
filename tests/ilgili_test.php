@@ -207,5 +207,12 @@ check('yer bilgisi: notsuz → darphaneAnahtari', $yb['magnesia-ad-maeandrum']['
 check('yer bilgisi: başlıksız → alias', $yb['rhodes']['ad'] === 'rhodes' && $yb['rhodes']['darphane'] === 'rhodes');
 check('yer bilgisi: hükümdar etiketi alınmaz', !isset($yb['augustus']) && count($yb) === 3);
 
+// ---- 1.5.0: alıntı ve kaynak gösterme (29 Kas 2026 telif bildirimi)
+check('koşul bağlantısı TR', $H::kosulUrl('tr-TR') === '/tr/kullanim-kosullari#telif-hakki');
+check('koşul bağlantısı EN', $H::kosulUrl('en-GB') === '/en/terms-of-use#copyright');
+check('koşul bağlantısı bilinmeyen dil → TR', $H::kosulUrl('*') === '/tr/kullanim-kosullari#telif-hakki');
+check('atıf metni', $H::atifMetni('Lidya Elektrum Sikkeleri', 'https://www.numistr.org/tr/blog/x') === 'NumisTR, “Lidya Elektrum Sikkeleri”, https://www.numistr.org/tr/blog/x');
+check('atıf metni: etiket ve fazla boşluk temizlenir', $H::atifMetni("  <b>Troas</b>  ve\n Mysia ", ' https://a/b ') === 'NumisTR, “Troas ve Mysia”, https://a/b');
+
 echo "\n{$gecti} passed, {$kaldi} failed\n";
 exit($kaldi ? 1 : 0);
