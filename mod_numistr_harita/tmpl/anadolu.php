@@ -735,6 +735,7 @@ function startMapLogic() {
         { name: "Karrhai", lat: 36.864, lng: 39.031, desc: "Mezopotamya'da sikke basmış antik kent", descEn: "Ancient city in Mesopotamia that struck coins" }, 
         { name: "Nisibis", lat: 37.068, lng: 41.215, desc: "Mezopotamya'da sikke basmış antik kent", descEn: "Ancient city in Mesopotamia that struck coins" }, 
         { name: "Tigranokerta", lat: 37.977, lng: 41.382, desc: "Büyük Tigranes'in kurduğu, sikke basmış Ermeni kenti", descEn: "Armenian city founded by Tigranes the Great that struck coins" }, 
+        { name: "Antiocheia (Orontes)", lat: 36.216, lng: 36.177, desc: "Seleukos Krallığı'nın başkenti, Roma Suriyesi'nin büyük darphanesi (Antakya)", descEn: "Seleucid capital and major mint of Roman Syria (Antakya)" }, 
     ]; 
 
  
