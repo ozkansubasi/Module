@@ -718,6 +718,23 @@ function startMapLogic() {
         { name: "Nysa", lat: 37.903, lng: 28.145, desc: "Lidya'da sikke basmış antik kent", descEn: "Ancient city in Lydia that struck coins" }, 
         { name: "Herakleia (Latmos)", lat: 37.502, lng: 27.525, desc: "İyonya'da sikke basmış antik kent", descEn: "Ancient city in Ionia that struck coins" }, 
         { name: "Hierapolis Kastabala", lat: 37.176, lng: 36.187, desc: "Kilikya'da sikke basmış antik kent", descEn: "Ancient city in Cilicia that struck coins" }, 
+        { name: "Perinthos", lat: 40.971, lng: 27.953, desc: "Trakya'da sikke basmış antik kent (sonraki adı Herakleia)", descEn: "Ancient city in Thrace that struck coins (later named Heraclea)" }, 
+        { name: "Hadrianoupolis", lat: 41.676, lng: 26.563, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Ainos", lat: 40.725, lng: 26.086, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Bizye", lat: 41.573, lng: 27.765, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Chersonesos", lat: 40.337, lng: 26.488, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Kardia/Lysimacheia", lat: 40.548, lng: 26.751, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Alopekonnesos", lat: 40.314, lng: 26.250, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Elaious", lat: 40.054, lng: 26.223, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Kypsela", lat: 40.925, lng: 26.392, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Selymbria", lat: 41.078, lng: 28.248, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Bisanthe", lat: 40.978, lng: 27.508, desc: "Trakya'da sikke basmış antik kent", descEn: "Ancient city in Thrace that struck coins" }, 
+        { name: "Imbros", lat: 40.233, lng: 25.901, desc: "İmroz (Gökçeada) adasında sikke basmış antik kent", descEn: "Ancient city on the island of Imbros (Gökçeada) that struck coins" }, 
+        { name: "Seleukeia Pieria", lat: 36.121, lng: 35.929, desc: "Suriye'de sikke basmış antik kent", descEn: "Ancient city in Syria that struck coins" }, 
+        { name: "Edessa", lat: 37.149, lng: 38.787, desc: "Mezopotamya'da sikke basmış antik kent", descEn: "Ancient city in Mesopotamia that struck coins" }, 
+        { name: "Karrhai", lat: 36.864, lng: 39.031, desc: "Mezopotamya'da sikke basmış antik kent", descEn: "Ancient city in Mesopotamia that struck coins" }, 
+        { name: "Nisibis", lat: 37.068, lng: 41.215, desc: "Mezopotamya'da sikke basmış antik kent", descEn: "Ancient city in Mesopotamia that struck coins" }, 
+        { name: "Tigranokerta", lat: 37.977, lng: 41.382, desc: "Büyük Tigranes'in kurduğu, sikke basmış Ermeni kenti", descEn: "Armenian city founded by Tigranes the Great that struck coins" }, 
     ]; 
 
  
