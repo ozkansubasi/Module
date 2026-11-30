@@ -920,6 +920,8 @@ class ModNumistrIlgiliHelper
 
         // 1. Görsel sahibi adayları: TR ('*') kopyası kendisi; EN kopya coin-id ile TR karşılık(lar)ına — katalogda aynı
         //    coin-id'yi taşıyan mükerrer TR kayıtlar var (ör. EN 28213 → TR 22614 ve 9468), görseli olan ilk aday seçilir.
+        //    coin-id ikili karşılaştırılır: yalnız harfle ayrılan ayrı tipler var (ric.4.el.187a / 187A; 1.5.1).
+        //    Harfe duyarsız eşitlik indeks içindir; yalnız ikili koşul indeksi kullanamaz.
         $sahip = array();
 
         foreach ($sikkeIds as $s) {
@@ -932,7 +934,8 @@ class ModNumistrIlgiliHelper
                 ->select(array($db->quoteName('e.item_id', 'kopya'), $db->quoteName('t.item_id', 'asil')))
                 ->from($db->quoteName('#__fields_values', 'e'))
                 ->join('INNER', $db->quoteName('#__fields_values', 't') . ' ON ' . $db->quoteName('t.field_id') . ' = ' . $f
-                    . ' AND ' . $db->quoteName('t.value') . ' = ' . $db->quoteName('e.value'))
+                    . ' AND ' . $db->quoteName('t.value') . ' = ' . $db->quoteName('e.value')
+                    . ' AND ' . $db->quoteName('t.value') . ' = ' . $db->quoteName('e.value') . ' COLLATE utf8mb4_bin')
                 ->join('INNER', $db->quoteName('#__content', 'c') . ' ON ' . $db->quoteName('c.id') . ' = ' . $db->quoteName('t.item_id'))
                 ->join('INNER', $db->quoteName('#__content', 'ce') . ' ON ' . $db->quoteName('ce.id') . ' = ' . $db->quoteName('e.item_id'))
                 ->where($db->quoteName('e.field_id') . ' = ' . $f)

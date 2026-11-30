@@ -103,7 +103,12 @@ class ModNumistrGalleryHelper
         return self::sikkelerinGorselleri(array((int) $makaleId))[(int) $makaleId] ?? array();
     }
 
-    /** EN sikke sayfası: yayındaki TR karşılığın görselleri (coin-id eşlemesi); karşılık ya da görsel yoksa boş. */
+    /**
+     * EN sikke sayfası: yayındaki TR karşılığın görselleri (coin-id eşlemesi); karşılık ya da görsel yoksa boş.
+     * coin-id ikili karşılaştırılır: sütun utf8mb4_unicode_ci, OCRE/SCO'da yalnız harfle ayrılan ayrı tipler var
+     * (ric.4.el.187a / 187A); harfe duyarsız eşlemede EN 187A kardeş tipin görsellerini gösterirdi (1.0.1).
+     * Harfe duyarsız eşitlik indeks içindir (value:191); yalnız ikili koşul indeksi kullanamaz (0,6 → 108 ms, 30 Kas ölçümü).
+     */
     public static function trKarsilikGorselleri($makaleId)
     {
         $db = Factory::getDbo();
@@ -117,6 +122,7 @@ class ModNumistrGalleryHelper
                 . ' AND ' . $db->quoteName('ce.language') . ' = ' . $db->quote('en-GB'))
             ->join('INNER', $db->quoteName('#__fields_values', 't') . ' ON ' . $db->quoteName('t.field_id') . ' = ' . $db->quoteName('e.field_id')
                 . ' AND ' . $db->quoteName('t.value') . ' = ' . $db->quoteName('e.value')
+                . ' AND ' . $db->quoteName('t.value') . ' = ' . $db->quoteName('e.value') . ' COLLATE utf8mb4_bin'
                 . ' AND ' . $db->quoteName('t.item_id') . ' <> ' . $db->quoteName('e.item_id'))
             ->join('INNER', $db->quoteName('#__content', 'c') . ' ON ' . $db->quoteName('c.id') . ' = ' . $db->quoteName('t.item_id')
                 . ' AND ' . $db->quoteName('c.language') . ' = ' . $db->quote('*')
