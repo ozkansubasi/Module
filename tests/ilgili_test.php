@@ -109,6 +109,20 @@ check('sureYaz 52', $H::sureYaz(52) === '0:52');
 check('sureYaz 125', $H::sureYaz(125) === '2:05');
 check('sureYaz boş', $H::sureYaz(null) === '' && $H::sureYaz(0) === '');
 check('gizlilik TR/EN', $H::gizlilikUrl('tr-TR') === '/tr/kvkk-ve-gizlilik-politikasi' && $H::gizlilikUrl('en-GB') === '/en/privacy-policy-gdpr');
+// --- 1.6.0: ortalı düzen; blog yazısında video başlığın altında, video başlığı yazı başlığıyla aynıysa yinelenmez
+check('ayniBaslik: birebir', $H::ayniBaslik("Korakesion'dan Pompeiopolis'e Kilikya korsanlarının sonu", "Korakesion'dan Pompeiopolis'e Kilikya korsanlarının sonu"));
+check('ayniBaslik: noktalama / boşluk / harf büyüklüğü farkı', $H::ayniBaslik('Geldim, gördüm, yendim: Caesar', ' geldim gördüm yendim — CAESAR '));
+check('ayniBaslik: farklı başlık', !$H::ayniBaslik('Thales ve tutulma', 'Gün ortasında gelen gece: Miletoslu Thales ve tutulma'));
+check('ayniBaslik: boş başlık hiçbir şeyle aynı değil', !$H::ayniBaslik('', '') && !$H::ayniBaslik('', 'x'));
+check('BOLUM_VIDEO sabiti (içerik eklentisi buna bakar)', $H::BOLUM_VIDEO === 'video');
+$sablon = file_get_contents(__DIR__ . '/../mod_numistr_ilgili/tmpl/default.php');
+check('şablon: YouTube uyarısı ve gizlilik bağlantısı yok', strpos($sablon, 'VIDEO_NOT') === false && strpos($sablon, 'gizlilikUrl') === false);
+check('şablon: video bloğunda bölüm başlığı basılmaz', strpos($sablon, "\$blok['tur'] !== 'cta' && \$blok['tur'] !== 'video'") !== false);
+check('şablon: başlık çerçeveden önce, künye çerçeveden sonra',
+    strpos($sablon, 'nmi-video-ust') < strpos($sablon, 'nmi-video-cerceve') && strpos($sablon, 'nmi-video-cerceve') < strpos($sablon, 'nmi-video-kunye'));
+check('şablon: üst yerleşimde aynı başlık yinelenmez', strpos($sablon, "(\$o['baslik_goster'] ?? true)") !== false);
+$giris = file_get_contents(__DIR__ . '/../mod_numistr_ilgili/mod_numistr_ilgili.php');
+check('giriş: video_ustte eklentinin durumundan (istekten bağımsız)', strpos($giris, "PluginHelper::isEnabled('content', 'numistr')") !== false);
 $vs = array('youtube_id' => 'dQw4w9WgXcQ', 'bicim' => 'shorts', 'baslik' => ' Zela ', 'aciklama' => 'Üç sözcük',
     'kunye' => 'Berlin · Brahms', 'sure_sn' => 52, 'kucuk_resim' => 'images/videolar/dQw4w9WgXcQ.jpg', 'yayin_tarihi' => '2026-11-27 16:30:00');
 $vo = $H::videoOgesi($vs, 'https://www.numistr.org/');

@@ -8,7 +8,8 @@
  *   hukumdar (hükümdar + sikke sayısı) |
  *   kart     (aynı serinin yazıları: giriş görselli kart; görsel yoksa seri adıyla yer tutucu) |
  *   cta      (uygulama kartı: fotoğrafla tanıma) |
- *   video    (1.3.0: YouTube; tıklayana dek YouTube'a istek yok — küçük resim sitede, oynatıcı tıklayınca nocookie) |
+ *   video    (1.3.0: YouTube; tıklayana dek YouTube'a istek yok — küçük resim sitede, oynatıcı tıklayınca nocookie;
+ *             1.5.2: ortalı düzen — başlık üstte, künye altta, bölüm başlığı ve YouTube uyarısı yok) |
  *   atif     (1.5.0: alıntı ve kaynak gösterme kutusu + önerilen atıf; blog yazısı ve yerleşim sayfasının sonunda) |
  *   ust      (bolum=ust: seri rozeti, tarih, okuma süresi, dönem; bölge / yer / hükümdar çipleri; başlığın üstünde).
  */
@@ -52,13 +53,14 @@ if (($veri['bloklar'][0]['tur'] ?? '') === 'ust') :
     return;
 endif;
 ?>
-<div class="numistr-ilgili">
+<div class="numistr-ilgili<?php echo ($veri['bolum'] ?? '') === 'video' ? ' numistr-ilgili-ustvideo' : ''; ?>">
 <?php foreach ($veri['bloklar'] as $blok) :
     list($anahtar, $arg) = $blok['baslik'];
     $baslik = $arg !== '' ? Text::sprintf($anahtar, $arg) : Text::_($anahtar);
     ?>
     <section class="numistr-ilgili-blok numistr-ilgili-<?php echo $h($blok['tur']); ?> uk-margin-medium-top">
-        <?php if ($blok['tur'] !== 'cta') : ?>
+        <?php // 1.5.2: video bloğunda bölüm başlığı yok; videonun kendi başlığı videonun üstünde yazar. ?>
+        <?php if ($blok['tur'] !== 'cta' && $blok['tur'] !== 'video') : ?>
             <h3 class="uk-h4 uk-margin-small-bottom"><?php echo $h($baslik); ?></h3>
         <?php endif; ?>
 
@@ -92,6 +94,10 @@ endif;
                     $ld = ModNumistrIlgiliHelper::videoJsonLd($o);
                     ?>
                     <figure class="nmi-video nmi-video-<?php echo $h($o['bicim']); ?>">
+                        <?php // Üst yerleşimde (bolum=video) yazının başlığıyla aynı olan video başlığı yinelenmez. ?>
+                        <?php if ($o['baslik'] !== '' && ($o['baslik_goster'] ?? true)) : ?>
+                            <figcaption class="nmi-video-ust"><h3 class="uk-h4 nmi-video-baslik"><?php echo $h($o['baslik']); ?></h3></figcaption>
+                        <?php endif; ?>
                         <div class="nmi-video-cerceve">
                             <button type="button" class="nmi-video-oynat" data-nmi-yt="<?php echo $h($o['yt']); ?>" data-nmi-baslik="<?php echo $h($ad); ?>"
                                     aria-label="<?php echo $h(Text::sprintf('MOD_NUMISTR_ILGILI_VIDEO_OYNAT', $ad)); ?>">
@@ -106,12 +112,7 @@ endif;
                                 <?php endif; ?>
                             </button>
                         </div>
-                        <figcaption class="nmi-video-alt">
-                            <?php if ($o['baslik'] !== '') : ?>
-                                <span class="nmi-video-baslik"><?php echo $h($o['baslik']); ?></span>
-                            <?php endif; ?>
-                            <span class="nmi-video-not"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_VIDEO_NOT')); ?>
-                                <a href="<?php echo $h(ModNumistrIlgiliHelper::gizlilikUrl($dil)); ?>"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_VIDEO_GIZLILIK')); ?></a></span>
+                        <div class="nmi-video-alt">
                             <a class="nmi-video-izle" href="<?php echo $h($o['izle']); ?>" target="_blank" rel="noopener"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_VIDEO_IZLE')); ?> ↗</a>
                             <?php if ($o['kunye'] !== '') : ?>
                                 <details class="nmi-video-kunye">
@@ -119,7 +120,7 @@ endif;
                                     <p><?php echo $h($o['kunye']); ?></p>
                                 </details>
                             <?php endif; ?>
-                        </figcaption>
+                        </div>
                     </figure>
                     <?php if ($ld) : ?>
                         <script type="application/ld+json"><?php echo json_encode($ld, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP); ?></script>

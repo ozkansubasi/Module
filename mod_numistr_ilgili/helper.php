@@ -50,6 +50,9 @@ class ModNumistrIlgiliHelper
     /** Okuma süresi için dakikadaki kelime. */
     const OKUMA_HIZI = 200;
 
+    /** 1.6.0: yalnız video bloğu — blog yazısında başlığın altında, metnin üstünde (plg_content_numistr çizer). */
+    const BOLUM_VIDEO = 'video';
+
     /** Sayfa başına en çok video (numistr_videolar; 1.3.0, BACKLOG 12b V1). */
     const VIDEO_SINIRI = 2;
     const VIDEO_TABLO  = 'numistr_videolar';
@@ -320,6 +323,16 @@ class ModNumistrIlgiliHelper
             'tarih'    => (string) ($r['yayin_tarihi'] ?? ''),
             'izle'     => $bicim === 'shorts' ? 'https://www.youtube.com/shorts/' . $yt : 'https://www.youtube.com/watch?v=' . $yt,
         );
+    }
+
+    /** İki başlık aynı mı (büyük / küçük harf, noktalama ve boşluk farkı sayılmaz)? Boş başlık hiçbir şeyle aynı değildir. */
+    public static function ayniBaslik($a, $b)
+    {
+        $duz = function ($s) {
+            return preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower((string) $s, 'UTF-8'));
+        };
+
+        return $duz($a) !== '' && $duz($a) === $duz($b);
     }
 
     /** schema.org VideoObject (Google video sonuçları). Yükleme tarihi ya da küçük resim yoksa null: ikisi de zorunlu alan. */
@@ -649,7 +662,20 @@ class ModNumistrIlgiliHelper
 
         $kok = rtrim(Uri::root(), '/');
 
-        return array_values(array_filter(array_map(function ($r) use ($kok) { return self::videoOgesi($r, $kok); }, $satirlar)));
+        $ogeler = array_values(array_filter(array_map(function ($r) use ($kok) { return self::videoOgesi($r, $kok); }, $satirlar)));
+
+        // 1.6.0: küçük resim adresine dosya zamanı eklenir — Cloudflare görseli adresiyle önbelleğe alıyor; hazır kapak
+        // YouTube küçük resminin yerine konunca (video_esitle.php) eski görsel kalmasın.
+        foreach ($ogeler as $i => $o) {
+            $yol = $o['resim'] !== '' ? JPATH_ROOT . '/images/videolar/' . $o['yt'] . '.jpg' : '';
+            $z   = $yol !== '' ? @filemtime($yol) : false;
+
+            if ($z) {
+                $ogeler[$i]['resim'] .= '?v=' . $z;
+            }
+        }
+
+        return $ogeler;
     }
 
     /** Yayındaki makaleler (bağlantı için): [['id','baslik','url'], ...] — kimlik sırası korunur. */
@@ -1104,7 +1130,7 @@ class ModNumistrIlgiliHelper
     {
         $id        = (int) $id;
         $limit     = max(1, min(24, (int) $limit));
-        $bolum     = ($secenek['bolum'] ?? 'alt') === 'ust' ? 'ust' : 'alt';
+        $bolum     = in_array($secenek['bolum'] ?? 'alt', array('ust', self::BOLUM_VIDEO), true) ? $secenek['bolum'] : 'alt';
         $alanlar   = self::alanDegerleri($id);
         $etiketler = self::etiketler($id);
         $tur       = self::sayfaTuru($alanlar, $etiketler);
@@ -1118,6 +1144,19 @@ class ModNumistrIlgiliHelper
             $ozet = self::makaleOzet($id);
             $blog = $ozet !== null && in_array($ozet['catid'], self::kategoriListesi($secenek['blog'] ?? ''), true);
             $tur  = $blog ? 'yazi' : $tur;
+        }
+
+        // 1.6.0: blog yazısında video başlığın hemen altında çizilir (içerik eklentisi bu bölümü ister). Videonun kendi
+        // başlığı yazının başlığıyla aynıysa yinelenmez. Blog dışı sayfada bu bölüm boştur (video alt bölümde kalır).
+        if ($bolum === self::BOLUM_VIDEO) {
+            $v = $blog ? self::videolar($id, $dil) : array();
+
+            foreach ($v as $i => $o) {
+                $v[$i]['baslik_goster'] = !self::ayniBaslik($o['baslik'], $ozet['baslik']);
+            }
+
+            return array('tur' => $tur, 'blog' => $blog, 'bolum' => self::BOLUM_VIDEO,
+                'bloklar' => $v ? array(self::blok('video', 'MOD_NUMISTR_ILGILI_VIDEO', '', $v)) : array());
         }
 
         if ($bolum === 'ust') {
@@ -1138,7 +1177,10 @@ class ModNumistrIlgiliHelper
         }
 
         // Video (1.3.0): sayfa türünden bağımsız, alt bölümün ilk bloğu (Pazarlama Merkezi ilgili_sayfa eşlemesi).
-        $bloklar[] = self::blok('video', 'MOD_NUMISTR_ILGILI_VIDEO', '', self::videolar($id, $dil));
+        // 1.6.0: blog yazısında video üstte çiziliyorsa (video_ustte) alt bölümde yinelenmez.
+        if (!($blog && !empty($secenek['video_ustte']))) {
+            $bloklar[] = self::blok('video', 'MOD_NUMISTR_ILGILI_VIDEO', '', self::videolar($id, $dil));
+        }
 
         if ($tur === 'yerlesim') {
             $trId        = $dil === 'tr-TR' ? $id : self::karsilik($id, 'tr-TR');

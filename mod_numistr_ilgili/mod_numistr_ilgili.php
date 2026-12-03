@@ -13,6 +13,7 @@ use Joomla\CMS\Factory;
 use Joomla\CMS\Helper\ModuleHelper;
 use Joomla\CMS\HTML\HTMLHelper;
 use Joomla\CMS\Log\Log;
+use Joomla\CMS\Plugin\PluginHelper;
 
 require_once __DIR__ . '/helper.php';
 
@@ -41,6 +42,9 @@ $secenek = array(
     'yazi_limit' => (int) $params->get('yazi_limit', 6),
     'cta'        => (int) $params->get('cta', 1),
     'okuma_hizi' => (int) $params->get('okuma_hizi', ModNumistrIlgiliHelper::OKUMA_HIZI),
+    // 1.6.0: blog yazısında videoyu içerik eklentisi başlığın altında çizer; eklenti kapalıysa video alt bölümde kalır.
+    // Eklentinin durumu istekten bağımsızdır (önbellekli sayfada da aynı sonucu verir).
+    'video_ustte' => PluginHelper::isEnabled('content', 'numistr') ? 1 : 0,
 );
 
 $cacheparams->methodparams = array($makaleId, $dil, (int) $params->get('limit', 8), $secenek);
