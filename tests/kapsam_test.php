@@ -118,7 +118,7 @@ namespace {
 
     // ---- örnek veri (üreticinin biçiminde)
     $donem = array();
-    foreach (array(array('ark', 'Arkaik', 'Archaic'), array('kla', 'Klasik', 'Classical'), array('hel', 'Helenistik', 'Hellenistic'), array('rom', 'Roma imparatorluk', 'Roman Imperial'), array('gec', 'Geç Roma', 'Late Roman')) as $d) {
+    foreach (array(array('ark', 'Arkaik', 'Archaic'), array('kla', 'Klasik', 'Classical'), array('hel', 'Helenistik', 'Hellenistic'), array('rom', 'Roma İmparatorluk', 'Roman Imperial'), array('gec', 'Geç Roma', 'Late Roman')) as $d) {
         $donem[] = array('k' => $d[0], 'tr' => $d[1], 'en' => $d[2], 'aralik_tr' => 'aralık', 'aralik_en' => 'range');
     }
     $bos = array_fill(0, 6, array(0, 0, 0, 0));
