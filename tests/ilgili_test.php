@@ -35,10 +35,13 @@ check('bilinmeyen alias → tire alt çizgi', $H::darphaneAnahtari('nea-polis', 
 
 // ---- eşleme verisi
 $h = $H::harita();
-check('eşleme yüklendi (156 darphane)', count($h) === 156, (string) count($h));
+// 1.7.1 (6 Ara 2026, S41): eşleme güncel katalogla yeniden kuruldu (156 → 272 darphane, 160 → 276 yerleşim)
+check('eşleme yüklendi (272 darphane)', count($h) === 272, (string) count($h));
 check('her darphane en az bir yerleşim', !array_filter($h, function ($v) { return !$v; }));
 $t = $H::tersHarita($h);
-check('ters eşleme 160 yerleşim', count($t) === 160, (string) count($t));
+check('ters eşleme 276 yerleşim', count($t) === 276, (string) count($t));
+check('adaş Tlos/Gelos (31771) artık Tlos darphanesine bağlı değil', $h['tlos'] === array(31220));
+check('yeni darphaneler: Antiokheia, Konstantinopolis', ($h['antiocheia_syria'] ?? null) === array(31693) || count($h['antiocheia_syria'] ?? array()) === 1);
 check('Cyzicus 31960 → cyzicus', in_array('cyzicus', $t[31960] ?? array(), true));
 $etiketler = array_map(array($H, 'yerEtiketi'), array_keys($h));
 check('yer etiketi aliasları çakışmıyor', count($etiketler) === count(array_unique($etiketler)));

@@ -1,8 +1,14 @@
 {
- "_kaynak": "scripts/b12_mapping.json mint_to_articles (2026-10-15); darphane anahtarı (mint-name) -> TR yerleşim makale kimlikleri",
+ "_kaynak": "scripts/katalog/yerlesim/sikke_basimi_plan.py (B12 eşlemesi + 27 Kas nomisma kanıtı + 29-30 Kas Pleiades denetimi; 2026-12-06); darphane anahtarı (mint-name) -> TR yerleşim makale kimlikleri",
  "darphane": {
+  "abonuteichos": [
+   30764
+  ],
   "abydus": [
    32124
+  ],
+  "acmoneia": [
+   31778
   ],
   "adada": [
    31011
@@ -16,11 +22,29 @@
   "aegae_aeolis": [
    31464
   ],
+  "aenus": [
+   32127
+  ],
   "aezanis": [
    31777
   ],
+  "alabanda": [
+   31278
+  ],
+  "alexandreia_ad_issum": [
+   31690
+  ],
+  "alexandreia_troas": [
+   31467
+  ],
   "alinda": [
    31279
+  ],
+  "alopeconnesus": [
+   32128
+  ],
+  "amasia": [
+   31512
   ],
   "amastris": [
    30768
@@ -31,6 +55,9 @@
   "amisus": [
    31514
   ],
+  "amorium": [
+   31782
+  ],
   "amyzon": [
    31283
   ],
@@ -40,6 +67,12 @@
   "andeda": [
    31019
   ],
+  "aninetus": [
+   31285
+  ],
+  "anisa": [
+   30941
+  ],
   "antandrus": [
    31466
   ],
@@ -48,6 +81,15 @@
   ],
   "antiocheia_pisidia": [
    31784
+  ],
+  "antiocheia_syria": [
+   31693
+  ],
+  "antiphellus": [
+   31022
+  ],
+  "apamea_phrygiae": [
+   31023
   ],
   "aperlae": [
    31024
@@ -61,11 +103,26 @@
   "apollonia_lycia": [
    31025
   ],
+  "apollonia_mordiaeum": [
+   31027
+  ],
+  "apollonia_salbace": [
+   31026
+  ],
   "apollonis": [
    31469
   ],
   "appia": [
    31785
+  ],
+  "apros": [
+   31939
+  ],
+  "araxa": [
+   31029
+  ],
+  "ariassus": [
+   31030
   ],
   "arkathiokerta": [
    32187
@@ -80,9 +137,21 @@
   "assus": [
    31475
   ],
+  "astacus_bithynia": [
+   31943
+  ],
+  "astyra_mysia": [
+   31477
+  ],
+  "atarneus": [
+   31479
+  ],
   "attaea": [
    31482,
    31483
+  ],
+  "attaleia": [
+   31041
   ],
   "attuda": [
    31042
@@ -90,14 +159,36 @@
   "balbura": [
    31046
   ],
+  "bargasa": [
+   31290
+  ],
   "birytis": [
    31485
+  ],
+  "bithynium": [
+   30778
+  ],
+  "bizya": [
+   31952
   ],
   "blaundus": [
    31803
   ],
+  "bubon": [
+   31049
+  ],
+  "byzantium": [
+   32054
+  ],
   "cabeira": [
    31536
+  ],
+  "cadyanda": [
+   31084
+  ],
+  "callipolis": [
+   31325,
+   31326
   ],
   "calynda": [
    31088
@@ -105,8 +196,23 @@
   "candyba": [
    31089
   ],
+  "cardia": [
+   32138
+  ],
+  "carrhae": [
+   31706
+  ],
+  "caryanda": [
+   31327
+  ],
   "caunus": [
    31051
+  ],
+  "cebren": [
+   31411
+  ],
+  "ceraitae": [
+   31099
   ],
   "ceramus": [
    31332
@@ -114,8 +220,17 @@
   "cibyra": [
    31054
   ],
+  "cibyra_minor": [
+   31101
+  ],
   "cidramus": [
    31102
+  ],
+  "cisthene": [
+   31413
+  ],
+  "citanaura": [
+   31104
   ],
   "cius": [
    32021
@@ -127,6 +242,9 @@
    31295,
    31296
   ],
+  "colone_troas": [
+   31418
+  ],
   "colophon": [
    31297,
    31298
@@ -137,8 +255,18 @@
   "comama": [
    31056
   ],
+  "comana": [
+   31521
+  ],
   "conana": [
    31057
+  ],
+  "constantinople": [
+   32054,
+   32058
+  ],
+  "cormasa": [
+   31111
   ],
   "coropissus": [
    31688
@@ -152,11 +280,17 @@
   "cromna": [
    30825
   ],
+  "cyane": [
+   31117
+  ],
   "cybistra": [
    31598
   ],
   "cyme_aeolis": [
    31492
+  ],
+  "cypsela": [
+   32143
   ],
   "cys": [
    31342
@@ -167,11 +301,24 @@
   "dardanus": [
    32132
   ],
+  "dia": [
+   30789
+  ],
   "dionysopolis_phrygia": [
+   31809,
    32104
+  ],
+  "dorylaeum": [
+   31812
+  ],
+  "edessa_mesopotamia": [
+   31713
   ],
   "elaea": [
    31499
+  ],
+  "elaeusa": [
+   31605
   ],
   "ephesus": [
    31302
@@ -185,6 +332,9 @@
   "etenna": [
    31065
   ],
+  "euippe": [
+   31303
+  ],
   "eumeneia": [
    31820
   ],
@@ -197,6 +347,9 @@
   "gagae": [
    31069
   ],
+  "gambrium": [
+   31503
+  ],
   "gargara": [
    31504
   ],
@@ -206,8 +359,26 @@
   "gentinus": [
    31505
   ],
+  "gergis": [
+   31506
+  ],
+  "germe": [
+   31394
+  ],
+  "gordion": [
+   31823
+  ],
+  "grynium": [
+   31510
+  ],
   "hadrianeia": [
    31824
+  ],
+  "hadriani_ad_olympum": [
+   31825
+  ],
+  "hadrianopolis_thrace": [
+   32135
   ],
   "hadrianothera": [
    31387
@@ -218,8 +389,32 @@
   "hamaxitus": [
    31389
   ],
+  "harpagion": [
+   31977
+  ],
   "harpasa": [
    31311
+  ],
+  "heraclea_ad_latmum": [
+   31312
+  ],
+  "heraclea_salbace": [
+   31074
+  ],
+  "heracleia_ad_sipylum": [
+   31391
+  ],
+  "heracleia_pontica": [
+   30802
+  ],
+  "hierocaesareia": [
+   31395
+  ],
+  "hieropolis_castabala": [
+   31723
+  ],
+  "hieropolis_phrygia": [
+   31829
   ],
   "holmi": [
    31611
@@ -239,11 +434,21 @@
   "ilium": [
    31402
   ],
+  "imbros": [
+   32137
+  ],
   "isaura": [
-   31616
+   31616,
+   31617
+  ],
+  "isinda": [
+   31082
   ],
   "issus": [
    31726
+  ],
+  "lamponeia": [
+   31424
   ],
   "lampsacus": [
    32150
@@ -254,8 +459,26 @@
   "laranda": [
    31633
   ],
+  "larisa": [
+   31426
+  ],
+  "larissa_troas": [
+   31428
+  ],
+  "latmus": [
+   31346
+  ],
   "lebedus": [
    31347
+  ],
+  "leucae": [
+   31430
+  ],
+  "limyra": [
+   31126
+  ],
+  "lysimachia": [
+   32138
   ],
   "magnesia_ad_maeandrum": [
    31352
@@ -266,6 +489,12 @@
   "mallus": [
    31638
   ],
+  "malus": [
+   31137
+  ],
+  "mastaura": [
+   31355
+  ],
   "metropolis_ionia": [
    31441
   ],
@@ -274,6 +503,9 @@
   ],
   "miletus": [
    31357
+  ],
+  "mopsus": [
+   31734
   ],
   "mostene": [
    31446
@@ -293,17 +525,38 @@
   "myrina_aeolis": [
    31448
   ],
+  "myrlea": [
+   31953
+  ],
   "myus": [
    31361
   ],
   "nagidus": [
    31649
   ],
+  "neandria": [
+   31452
+  ],
+  "neapolis_ad_harpasum": [
+   31363
+  ],
   "neonteichos": [
    31453
   ],
+  "nicaea_bithynia": [
+   31979
+  ],
   "nicomedia": [
    32001
+  ],
+  "nisa_lycia": [
+   31149
+  ],
+  "nisibis": [
+   32223
+  ],
+  "nysa": [
+   31364
   ],
   "oenoanda": [
    31151
@@ -317,11 +570,26 @@
   "orthosia_caria": [
    31365
   ],
+  "parium": [
+   32006
+  ],
+  "parlais": [
+   31165
+  ],
   "patara": [
    31167
   ],
+  "pedasa": [
+   31375
+  ],
+  "pednelissus": [
+   31169
+  ],
   "pergamum": [
    30712
+  ],
+  "perge": [
+   31170
   ],
   "perperene": [
    30714
@@ -338,11 +606,23 @@
   "phellus": [
    31173
   ],
+  "philadelpheia_lydia": [
+   30715
+  ],
   "philomelium": [
    31870
   ],
   "phocaea": [
    30716
+  ],
+  "phoinix": [
+   31175
+  ],
+  "phygela": [
+   31377
+  ],
+  "pimolisa": [
+   30838
   ],
   "pinara": [
    31176
@@ -355,6 +635,12 @@
   ],
   "podalia": [
    31181
+  ],
+  "poimanenum": [
+   32012
+  ],
+  "pompeiopolis": [
+   30839
   ],
   "priapus": [
    32016
@@ -371,11 +657,23 @@
   "prusa_ad_olympum": [
    32020
   ],
+  "prymnessus": [
+   31877
+  ],
   "rhodiapolis": [
    31188
   ],
+  "rhoeteium": [
+   30724
+  ],
+  "sagalassus": [
+   31190
+  ],
   "samsosata": [
    31558
+  ],
+  "sanaus": [
+   31018
   ],
   "sardes": [
    30727
@@ -383,8 +681,20 @@
   "savatra": [
    31676
   ],
+  "scamandria": [
+   30734
+  ],
   "scepsis": [
    30736
+  ],
+  "seleuceia_ad_calycadnum": [
+   31670
+  ],
+  "seleuceia_pieria": [
+   31724
+  ],
+  "seleuceia_sidera": [
+   31195
   ],
   "selge": [
    31197
@@ -401,6 +711,9 @@
   "sigeum": [
    30731
   ],
+  "sillyum": [
+   31204
+  ],
   "sinope": [
    31246
   ],
@@ -413,8 +726,12 @@
   "stratoniceia": [
    31759
   ],
+  "stratoniceia_hadrianpolis": [
+   30739
+  ],
   "syangela": [
-   31760
+   31760,
+   31767
   ],
   "synnada": [
    31896
@@ -424,6 +741,9 @@
   ],
   "tarsus": [
    31681
+  ],
+  "taulara": [
+   31249
   ],
   "tavium": [
    30931
@@ -440,14 +760,29 @@
   "teos": [
    30745
   ],
+  "termera": [
+   31765
+  ],
+  "termessus_major": [
+   31215
+  ],
+  "termessus_minor": [
+   31151
+  ],
   "teuthrania": [
    30746
+  ],
+  "thebe": [
+   30747
   ],
   "thyatira": [
    30748
   ],
   "thyessus": [
    31393
+  ],
+  "tigranocerta": [
+   32289
   ],
   "tisna": [
    30751
@@ -456,8 +791,10 @@
    30847
   ],
   "tlos": [
-   31220,
-   31771
+   31220
+  ],
+  "toriaion": [
+   31910
   ],
   "tralles": [
    31772
@@ -465,14 +802,29 @@
   "trapezus": [
    31253
   ],
+  "trebendae": [
+   31223
+  ],
+  "tripolis_ad_maeandrum": [
+   31225
+  ],
   "tyana": [
    31685
+  ],
+  "ura": [
+   31670
+  ],
+  "xanthus": [
+   31232
   ],
   "zela": [
    31260
   ],
   "zeleia": [
    32049
+  ],
+  "zephyrium": [
+   31687
   ]
  }
 }
