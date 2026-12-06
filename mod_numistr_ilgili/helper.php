@@ -279,6 +279,37 @@ class ModNumistrIlgiliHelper
     }
 
     /** Önerilen atıf (1.5.0): NumisTR, “Başlık”, https://… — erişim tarihini şablon ekler (sayfa önbelleğe girer). */
+    /**
+     * 1.7.0 — paylaşım bağlantıları (blog yazısı ve sikke sayfası). Yalnız paylaşım adresleri: harici betik, çerez
+     * ya da izleyici yüklenmez; ziyaretçi tıklayana dek üçüncü tarafa istek gitmez.
+     *
+     * @return  array[]  [['ag' => simge adı, 'ad' => ağın adı ('' = e-posta), 'url' => ...], ...]
+     */
+    public static function paylasimBaglantilari($url, $baslik)
+    {
+        $url    = trim((string) $url);
+        $baslik = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $baslik)));
+        $u      = rawurlencode($url);
+        $b      = rawurlencode($baslik);
+
+        return array(
+            array('ag' => 'whatsapp', 'ad' => 'WhatsApp', 'url' => 'https://wa.me/?text=' . rawurlencode(trim($baslik . ' ' . $url))),
+            array('ag' => 'facebook', 'ad' => 'Facebook', 'url' => 'https://www.facebook.com/sharer/sharer.php?u=' . $u),
+            array('ag' => 'x', 'ad' => 'X', 'url' => 'https://x.com/intent/post?text=' . $b . '&url=' . $u),
+            array('ag' => 'telegram', 'ad' => 'Telegram', 'url' => 'https://t.me/share/url?url=' . $u . '&text=' . $b),
+            array('ag' => 'mail', 'ad' => '', 'url' => 'mailto:?subject=' . $b . '&body=' . $u),
+        );
+    }
+
+    /**
+     * Paylaşılan adresin dili: makalenin kendi dili. Türkçe sikke kopyaları `*` dillidir ve /en/ yolunda da açılır;
+     * paylaşılan adres sayfanın canonical adresiyle aynı olsun diye `*` → tr-TR (plg_system_numistrseo ile aynı kural).
+     */
+    public static function paylasimDili($makaleDili)
+    {
+        return (string) $makaleDili === 'en-GB' ? 'en-GB' : 'tr-TR';
+    }
+
     public static function atifMetni($baslik, $url)
     {
         $baslik = trim(preg_replace('/\s+/u', ' ', strip_tags((string) $baslik)));
@@ -1180,6 +1211,20 @@ class ModNumistrIlgiliHelper
         // 1.6.0: blog yazısında video üstte çiziliyorsa (video_ustte) alt bölümde yinelenmez.
         if (!($blog && !empty($secenek['video_ustte']))) {
             $bloklar[] = self::blok('video', 'MOD_NUMISTR_ILGILI_VIDEO', '', self::videolar($id, $dil));
+        }
+
+        // 1.7.0: paylaş satırı, blog yazısında metnin hemen altında, sikke sayfasında haritanın altında (kullanıcı kararı
+        // 6 Ara 2026: "Sitede paylaş düğmesi"). İlgili blok olmayan sayfada da çıkar.
+        if ($blog || $tur === 'sikke') {
+            $ozet = $ozet ?? self::makaleOzet($id);
+
+            if ($ozet !== null && $ozet['baslik'] !== '') {
+                $url = Route::_(RouteHelper::getArticleRoute($id, $ozet['catid'], self::paylasimDili($ozet['dil'])),
+                    false, Route::TLS_IGNORE, true);
+                $bloklar[] = self::blok('paylas', $blog ? 'MOD_NUMISTR_ILGILI_PAYLAS_YAZI' : 'MOD_NUMISTR_ILGILI_PAYLAS_SIKKE', '',
+                    array(array('url' => $url, 'baslik' => $ozet['baslik'],
+                        'aglar' => self::paylasimBaglantilari($url, $ozet['baslik']))));
+            }
         }
 
         if ($tur === 'yerlesim') {

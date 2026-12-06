@@ -11,6 +11,8 @@
  *   video    (1.3.0: YouTube; tıklayana dek YouTube'a istek yok — küçük resim sitede, oynatıcı tıklayınca nocookie;
  *             1.5.2: ortalı düzen — başlık üstte, künye altta, bölüm başlığı ve YouTube uyarısı yok) |
  *   atif     (1.5.0: alıntı ve kaynak gösterme kutusu + önerilen atıf; blog yazısı ve yerleşim sayfasının sonunda) |
+ *   paylas   (1.7.0: paylaş satırı — cihazın paylaşım penceresi + WhatsApp, Facebook, X, Telegram, e-posta, bağlantıyı kopyala;
+ *             yalnız bağlantı, harici betik yok) |
  *   ust      (bolum=ust: seri rozeti, tarih, okuma süresi, dönem; bölge / yer / hükümdar çipleri; başlığın üstünde).
  */
 
@@ -136,6 +138,28 @@ endif;
                 <p class="uk-margin-small-top uk-margin-remove-bottom"><strong><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_ONERILEN')); ?>:</strong>
                     <?php echo $h($o['metin']); ?> (<?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_ERISIM')); ?>)</p>
                 <p class="uk-margin-small-top uk-margin-remove-bottom"><a href="<?php echo $h($o['kosul']); ?>"><?php echo $h(Text::_('MOD_NUMISTR_ILGILI_ATIF_AYRINTI')); ?></a></p>
+            </div>
+
+        <?php elseif ($blok['tur'] === 'paylas') :
+            $o = $blok['ogeler'][0];
+            ?>
+            <div class="nmi-paylas uk-flex uk-flex-middle uk-flex-wrap" style="gap:10px"
+                 data-nmi-url="<?php echo $h($o['url']); ?>" data-nmi-baslik="<?php echo $h($o['baslik']); ?>">
+                <?php // Cihazın kendi paylaşım penceresi: tarayıcı destekliyorsa betik görünür yapar (telefonlarda). ?>
+                <button type="button" class="uk-button uk-button-default uk-button-small nmi-paylas-cihaz" hidden>
+                    <span uk-icon="icon: social; ratio: .8" aria-hidden="true"></span> <?php echo $h(Text::_('MOD_NUMISTR_ILGILI_PAYLAS_DUGME')); ?>
+                </button>
+                <?php foreach ($o['aglar'] as $a) :
+                    $ad = $a['ad'] !== '' ? Text::sprintf('MOD_NUMISTR_ILGILI_PAYLAS_AG', $a['ad']) : Text::_('MOD_NUMISTR_ILGILI_PAYLAS_EPOSTA');
+                    ?>
+                    <a class="uk-icon-button nmi-paylas-ag" uk-icon="<?php echo $h($a['ag']); ?>" href="<?php echo $h($a['url']); ?>"
+                       data-nmi-ag="<?php echo $h($a['ag']); ?>" aria-label="<?php echo $h($ad); ?>" title="<?php echo $h($ad); ?>"
+                       <?php if ($a['ag'] !== 'mail') : ?>target="_blank" rel="noopener noreferrer nofollow"<?php endif; ?>></a>
+                <?php endforeach; ?>
+                <button type="button" class="uk-icon-button nmi-paylas-kopya" uk-icon="link"
+                        aria-label="<?php echo $h(Text::_('MOD_NUMISTR_ILGILI_PAYLAS_KOPYA')); ?>" title="<?php echo $h(Text::_('MOD_NUMISTR_ILGILI_PAYLAS_KOPYA')); ?>"></button>
+                <span class="nmi-paylas-durum uk-text-small uk-text-muted" role="status" aria-live="polite"
+                      data-nmi-tamam="<?php echo $h(Text::_('MOD_NUMISTR_ILGILI_PAYLAS_KOPYALANDI')); ?>"></span>
             </div>
 
         <?php elseif ($blok['tur'] === 'cta') : ?>

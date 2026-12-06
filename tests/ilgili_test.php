@@ -228,5 +228,32 @@ check('koşul bağlantısı bilinmeyen dil → TR', $H::kosulUrl('*') === '/tr/k
 check('atıf metni', $H::atifMetni('Lidya Elektrum Sikkeleri', 'https://www.numistr.org/tr/blog/x') === 'NumisTR, “Lidya Elektrum Sikkeleri”, https://www.numistr.org/tr/blog/x');
 check('atıf metni: etiket ve fazla boşluk temizlenir', $H::atifMetni("  <b>Troas</b>  ve\n Mysia ", ' https://a/b ') === 'NumisTR, “Troas ve Mysia”, https://a/b');
 
+// ---- 1.7.0: paylaş satırı (kullanıcı kararı 6 Ara 2026: "Sitede paylaş düğmesi")
+$pb = $H::paylasimBaglantilari('https://www.numistr.org/tr/sikke-hikayeleri/34076-smyrna', 'Apollon, Tykhe & Homeros: "Smyrna"');
+$ag = array_column($pb, 'url', 'ag');
+check('paylaşım: beş hedef, sıra sabit', array_keys($ag) === array('whatsapp', 'facebook', 'x', 'telegram', 'mail'));
+check('paylaşım: WhatsApp başlık + adres', $ag['whatsapp'] === 'https://wa.me/?text=' . rawurlencode('Apollon, Tykhe & Homeros: "Smyrna" https://www.numistr.org/tr/sikke-hikayeleri/34076-smyrna'));
+check('paylaşım: Facebook yalnız adres', $ag['facebook'] === 'https://www.facebook.com/sharer/sharer.php?u=' . rawurlencode('https://www.numistr.org/tr/sikke-hikayeleri/34076-smyrna'));
+check('paylaşım: X başlık + adres ayrı', strpos($ag['x'], 'https://x.com/intent/post?text=Apollon%2C%20Tykhe%20%26%20Homeros') === 0 && strpos($ag['x'], '&url=https%3A%2F%2Fwww.numistr.org') !== false);
+check('paylaşım: Telegram', strpos($ag['telegram'], 'https://t.me/share/url?url=https%3A%2F%2Fwww.numistr.org') === 0);
+check('paylaşım: e-posta konu + gövde', strpos($ag['mail'], 'mailto:?subject=Apollon') === 0 && strpos($ag['mail'], '&body=https%3A%2F%2F') !== false);
+check('paylaşım: başlıktaki özel karakterler kodlanır (& " boşluk)', !preg_match('/[ "<>]/', implode('', $ag)) && strpos($ag['x'], '%22Smyrna%22') !== false);
+check('paylaşım: ağ adı yalnız e-postada boş', array_column($pb, 'ad', 'ag') === array('whatsapp' => 'WhatsApp', 'facebook' => 'Facebook', 'x' => 'X', 'telegram' => 'Telegram', 'mail' => ''));
+$pb2 = $H::paylasimBaglantilari(' https://a/b ', "  <b>Price</b>\n 2469 ");
+check('paylaşım: etiket ve fazla boşluk temizlenir', $pb2[0]['url'] === 'https://wa.me/?text=' . rawurlencode('Price 2469 https://a/b'));
+check('paylaşım: yalnız https / mailto adresleri', !array_filter(array_column($pb, 'url'), function ($u) { return !preg_match('~^(https://|mailto:)~', $u); }));
+check('paylaşım dili: * → tr-TR (canonical ile aynı)', $H::paylasimDili('*') === 'tr-TR' && $H::paylasimDili('tr-TR') === 'tr-TR');
+check('paylaşım dili: en-GB korunur', $H::paylasimDili('en-GB') === 'en-GB');
+foreach (array('tr-TR', 'en-GB') as $d) {
+    $ini = parse_ini_file(__DIR__ . "/../mod_numistr_ilgili/language/$d/mod_numistr_ilgili.ini");
+    $eksik = array_diff(array('MOD_NUMISTR_ILGILI_PAYLAS_YAZI', 'MOD_NUMISTR_ILGILI_PAYLAS_SIKKE', 'MOD_NUMISTR_ILGILI_PAYLAS_DUGME',
+        'MOD_NUMISTR_ILGILI_PAYLAS_AG', 'MOD_NUMISTR_ILGILI_PAYLAS_EPOSTA', 'MOD_NUMISTR_ILGILI_PAYLAS_KOPYA', 'MOD_NUMISTR_ILGILI_PAYLAS_KOPYALANDI'),
+        array_keys($ini ?: array()));
+    check("paylaşım: dil anahtarları ($d)", !$eksik, implode(',', $eksik));
+}
+$sablon = file_get_contents(__DIR__ . '/../mod_numistr_ilgili/tmpl/default.php');
+check('paylaşım: dış bağlantılar yeni sekmede ve noopener', strpos($sablon, 'target="_blank" rel="noopener noreferrer nofollow"') !== false);
+check('paylaşım: şablonda harici betik yok', !preg_match('~<script[^>]+src=~', $sablon));
+
 echo "\n{$gecti} passed, {$kaldi} failed\n";
 exit($kaldi ? 1 : 0);

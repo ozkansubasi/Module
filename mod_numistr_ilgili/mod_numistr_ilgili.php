@@ -78,4 +78,11 @@ if (in_array('video', array_column($veri['bloklar'], 'tur'), true)) {
     }
 }
 
+// Paylaş satırı (1.7.0): cihazın paylaşım penceresi ve "bağlantıyı kopyala" için küçük betik; sürüm dosya zamanı.
+if (in_array('paylas', array_column($veri['bloklar'], 'tur'), true)) {
+    $surum = @filemtime(JPATH_ROOT . '/media/mod_numistr_ilgili/js/paylas.js');
+    HTMLHelper::_('script', 'mod_numistr_ilgili/paylas.js', array('version' => $surum ? (string) $surum : 'auto', 'relative' => true),
+        array('defer' => true));
+}
+
 require ModuleHelper::getLayoutPath('mod_numistr_ilgili', $params->get('layout', 'default'));
