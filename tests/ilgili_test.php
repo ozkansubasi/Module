@@ -35,11 +35,12 @@ check('bilinmeyen alias → tire alt çizgi', $H::darphaneAnahtari('nea-polis', 
 
 // ---- eşleme verisi
 $h = $H::harita();
+// 1.7.2 (26 Ara 2026): Gangra eklendi (273 / 277)
 // 1.7.1 (6 Ara 2026, S41): eşleme güncel katalogla yeniden kuruldu (156 → 272 darphane, 160 → 276 yerleşim)
-check('eşleme yüklendi (272 darphane)', count($h) === 272, (string) count($h));
+check('eşleme yüklendi (273 darphane)', count($h) === 273, (string) count($h));
 check('her darphane en az bir yerleşim', !array_filter($h, function ($v) { return !$v; }));
 $t = $H::tersHarita($h);
-check('ters eşleme 276 yerleşim', count($t) === 276, (string) count($t));
+check('ters eşleme 277 yerleşim', count($t) === 277, (string) count($t));
 check('adaş Tlos/Gelos (31771) artık Tlos darphanesine bağlı değil', $h['tlos'] === array(31220));
 check('yeni darphaneler: Antiokheia, Konstantinopolis', ($h['antiocheia_syria'] ?? null) === array(31693) || count($h['antiocheia_syria'] ?? array()) === 1);
 check('Cyzicus 31960 → cyzicus', in_array('cyzicus', $t[31960] ?? array(), true));
