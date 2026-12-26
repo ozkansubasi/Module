@@ -261,7 +261,11 @@ check('paylaşım: şablonda harici betik yok', !preg_match('~<script[^>]+src=~'
 
 // ---- 1.8.0: "Bu kentin hikâyesi" kayıtları ve ortak video
 $kh = $H::kentHikayeleri();
-check('kent hikâyesi: 10 kayıt', count($kh) === 10);
+$khDil = array_count_values(array_column($kh, 'dil'));
+check('kent hikâyesi: 10 Türkçe + 10 İngilizce kayıt', $khDil == array('tr' => 10, 'en' => 10), json_encode($khDil));
+$khTr = array_values(array_filter($kh, function ($k) { return $k['dil'] === 'tr'; })); $khEn = array_values(array_filter($kh, function ($k) { return $k['dil'] === 'en'; }));
+check('kent hikâyesi: TR ve EN aynı sikkeleri gösterir', array_column($khTr, 'gorsel') == array_column($khEn, 'gorsel'));
+check('kent hikâyesi: yazılar yinelenmez', count(array_unique(array_column($kh, 'yazi'))) === 20);
 check('kent hikâyesi: karşılaştırma sayfaları yok', !array_intersect(array_keys($kh), array(31234, 31961, 30764, 31969, 30982, 31455, 31887, 31510, 30731, 31782)));
 check('kent hikâyesi: görsel varsa sikke de var', !array_filter($kh, function ($k) { return (bool) $k['gorsel'] !== (bool) $k['variant']; }));
 check('kent hikâyesi: dosya yoksa boş', $H::kentHikayeleri('/yok.json') === array());
@@ -269,6 +273,7 @@ $bz = tempnam(sys_get_temp_dir(), 'kh'); file_put_contents($bz, '{"kent":{"5":{"
 check('kent hikâyesi: eksik kayıt atlanır', array_keys($H::kentHikayeleri($bz)) === array(6)); unlink($bz);
 check('ortak video: kent → yazı', $H::videoSayfalari(31246, $kh) === array(31246, 34138));
 check('ortak video: yazı → kent', $H::videoSayfalari(34138, $kh) === array(34138, 31246));
+check('ortak video: İngilizce kent → İngilizce yazı', $H::videoSayfalari(33663, $kh) === array(33663, 34099));
 check('ortak video: ilgisiz sayfa yalnız kendisi', $H::videoSayfalari(999, $kh) === array(999));
 
 echo "\n{$gecti} passed, {$kaldi} failed\n";

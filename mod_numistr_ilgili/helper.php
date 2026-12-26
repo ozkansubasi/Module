@@ -141,7 +141,8 @@ class ModNumistrIlgiliHelper
     }
 
     /**
-     * 1.8.0: "Bu kentin hikâyesi" kayıtları (data/kent_hikayesi.json): [kent makalesi => ['yazi','soru','metin','variant','gorsel']].
+     * 1.8.0: "Bu kentin hikâyesi" kayıtları (data/kent_hikayesi.json): [kent makalesi => ['yazi','soru','metin','variant','gorsel','dil']].
+     * 1.9.0: İngilizce kent sayfaları (kayıtta "dil": "en"; yoksa tr).
      * Bozuk ya da eksik kayıt atlanır. Kutuyu plg_content_numistr çizer; yazı yayında değilse kutu da çıkmaz.
      */
     public static function kentHikayeleri($yol = null)
@@ -160,7 +161,8 @@ class ModNumistrIlgiliHelper
 
                 if ((int) $kent > 0 && $yazi > 0 && $soru !== '' && $metin !== '') {
                     $s[(int) $kent] = array('yazi' => $yazi, 'soru' => $soru, 'metin' => $metin, 'variant' => (int) ($k['variant'] ?? 0),
-                        'gorsel' => array_values(array_filter(array_map('intval', (array) ($k['gorsel'] ?? array())))));
+                        'gorsel' => array_values(array_filter(array_map('intval', (array) ($k['gorsel'] ?? array())))),
+                        'dil' => ($k['dil'] ?? '') === 'en' ? 'en' : 'tr');
                 }
             }
 

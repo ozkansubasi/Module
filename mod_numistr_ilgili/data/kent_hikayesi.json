@@ -104,6 +104,120 @@
     26944,
     26945
    ]
+  },
+  "33610": {
+   "dil": "en",
+   "ad": "Nicomedia",
+   "yazi": 34054,
+   "soru": "What did the emperor Diocletian build at İzmit?",
+   "metin": "Diocletian ruled the Roman Empire from AD 284 to 305. The city he used most as his capital was Nicomedia, modern İzmit. According to Lactantius, a writer of the time, he wanted to make it the equal of Rome. He built large halls, a track for chariot races, a mint and an arms factory. Lactantius does not praise these works. He says that they brought ruin on the people. But Lactantius was a Christian, and Diocletian persecuted the Christians.",
+   "variant": 11292,
+   "gorsel": [
+    27662,
+    27663
+   ]
+  },
+  "33663": {
+   "dil": "en",
+   "ad": "Byzantium",
+   "yazi": 34099,
+   "soru": "Why was Byzantium founded “opposite the blind”?",
+   "metin": "The Greeks who were to found Byzantium are said to have asked the oracle of the god Apollo where they should settle. The answer was “opposite the blind”. The blind were the founders of Chalcedon, on the site of modern Kadıköy. They had come to the region first but failed to see that the opposite shore was better. The current carried both ships and shoals of bonito to Byzantium.",
+   "variant": 39036,
+   "gorsel": [
+    146099,
+    146100
+   ]
+  },
+  "32855": {
+   "dil": "en",
+   "ad": "Sinope",
+   "yazi": 34139,
+   "soru": "Why did the philosopher Diogenes leave Sinope?",
+   "metin": "Diogenes was the son of a banker at Sinope. He left the city because of a crime involving its coins. Ancient writers do not agree on who was guilty. Some name his father, others Diogenes himself. Some of the city's silver coins carry the name Hikesios, which was also his father's name. We do not know whether this man really was the philosopher's father.",
+   "variant": 14527,
+   "gorsel": [
+    114230,
+    114231
+   ]
+  },
+  "32869": {
+   "dil": "en",
+   "ad": "Zela",
+   "yazi": 34071,
+   "soru": "Did Caesar say “I came, I saw, I conquered” at Zela?",
+   "metin": "The words describe a battle near Zela, but no ancient writer says that Caesar spoke them on the battlefield. In 47 BC the Roman general quickly defeated Pharnaces, the king of Pontus, here. According to the writer Plutarch, Caesar wrote the three words to a friend in Rome. Suetonius says that they were carried on a sign in his victory parade in Rome.",
+   "variant": 0,
+   "gorsel": []
+  },
+  "33290": {
+   "dil": "en",
+   "ad": "Tarsus",
+   "yazi": 34070,
+   "soru": "How did Cleopatra arrive at Tarsus?",
+   "metin": "In 41 BC the Roman general Mark Antony summoned Cleopatra, the queen of Egypt. She came by ship, up the river that then flowed through the middle of Tarsus. According to the writer Plutarch, the ship had purple sails and silver oars. People rushed to see her, and Antony was left alone in the city square. Plutarch wrote this about 150 years later, so we do not know how many of the details are true.",
+   "variant": 12830,
+   "gorsel": [
+    35848,
+    35849
+   ]
+  },
+  "33741": {
+   "dil": "en",
+   "ad": "Dardanos",
+   "yazi": 34117,
+   "soru": "Why are the straits called the Dardanelles?",
+   "metin": "The name Dardanelles most probably comes from Dardanos, a city on the Asian shore of the strait. In the Ottoman period Europeans used it for the castles on the two shores. In time the strait itself was called by the same name. Dardanos was also the scene of an important peace. In 85 BC the Roman general Sulla and Mithridates VI, the king of Pontus, met here to end their war.",
+   "variant": 23290,
+   "gorsel": [
+    115191,
+    115192
+   ]
+  },
+  "33153": {
+   "dil": "en",
+   "ad": "Kotyora",
+   "yazi": 57193,
+   "soru": "What did the Ten Thousand do at Kotyora for 45 days?",
+   "metin": "The Ten Thousand were Greek mercenaries who fought for a Persian prince. After his defeat near Babylon they set out for home. In 400 BC they reached Kotyora, modern Ordu. The city shut its gates and would not sell them food, so the soldiers took it by force from the country around. There was a bitter argument with envoys from Sinope, but in the end the two sides came to terms. Xenophon, one of the army's commanders, tells the story.",
+   "variant": 0,
+   "gorsel": []
+  },
+  "32404": {
+   "dil": "en",
+   "ad": "Gangra",
+   "yazi": 57194,
+   "soru": "Why did people at Gangra swear an oath to the Roman emperor?",
+   "metin": "On 6 March in 3 BC people at Gangra, modern Çankırı, swore lifelong loyalty to the emperor Augustus. The region had come under Roman rule a few years earlier, after the death of its last local king. The text of the oath was carved on stone and has survived. Anyone who broke it called down ruin on themselves and all their descendants.",
+   "variant": 57188,
+   "gorsel": [
+    153674,
+    153675
+   ]
+  },
+  "33629": {
+   "dil": "en",
+   "ad": "Prusa",
+   "yazi": 57195,
+   "soru": "Where does the name Bursa come from?",
+   "metin": "The name Bursa comes from Prusa, the ancient name of the city. Ancient writers name two different founders. Strabo says it was a king called Prusias, and Pliny says it was the Carthaginian general Hannibal. Hannibal really was in this region in the last years of his life, under the protection of King Prusias I. Prusa should not be confused with Prusias, a city with a very similar name at modern Gemlik.",
+   "variant": 12087,
+   "gorsel": [
+    30561,
+    30562
+   ]
+  },
+  "33479": {
+   "dil": "en",
+   "ad": "Philomelion",
+   "yazi": 57196,
+   "soru": "What did the Roman statesman Cicero do at Akşehir?",
+   "metin": "In 51 BC Cicero was on his way to govern a province when he spent five days at Philomelion, modern Akşehir. A Roman governor was also a judge, so he heard people's cases here. He describes the journey in a letter to his friend Atticus and praises his own work as a judge. We do not know what the people of the city thought of him.",
+   "variant": 3769,
+   "gorsel": [
+    26944,
+    26945
+   ]
   }
  }
 }
