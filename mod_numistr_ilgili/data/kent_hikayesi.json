@@ -1,0 +1,109 @@
+{
+ "aciklama": "Kent sayfasındaki \"Bu kentin hikâyesi\" kutusu (kaynak: claudedocs/web/hikaye_bankasi/kent_hikayesi_onerisi.md)",
+ "kent": {
+  "32001": {
+   "ad": "Nikomedia",
+   "yazi": 34034,
+   "soru": "Roma imparatoru Diokletianus İzmit'e neler yaptırdı?",
+   "metin": "Diokletianus, MS 284–305 arasında Roma İmparatorluğu'nu yönetti ve en çok Nikomedia'yı, yani bugünkü İzmit'i merkez olarak kullandı. Dönemin yazarı Lactantius'a göre kenti Roma'ya denk kılmak istiyordu. Büyük salonlar, bir at yarışı alanı, bir sikke basımevi ve bir silah atölyesi yaptırdı. Lactantius bu yapıları övmez, halkın ağır yükler altında ezildiğini anlatır. Ancak o, imparatorun baskı uyguladığı Hristiyanlardan biriydi.",
+   "variant": 11292,
+   "gorsel": [
+    27662,
+    27663
+   ]
+  },
+  "32054": {
+   "ad": "Byzantion",
+   "yazi": 34095,
+   "soru": "Byzantion neden “körlerin karşısına” kuruldu?",
+   "metin": "Anlatılana göre Byzantion'u kuracak Yunanlar, nereye yerleşeceklerini tanrı Apollon'un kehanet merkezine sordu. Aldıkları yanıt \"körlerin karşısına\" oldu. Körler, bugünkü Kadıköy'ün yerindeki Kalkhedon'un kurucularıydı. Bölgeye daha önce gelmiş, ama karşı kıyının üstünlüğünü görememişlerdi. Akıntı hem gemileri hem de palamut sürülerini Byzantion'a götürüyordu.",
+   "variant": 39036,
+   "gorsel": [
+    146099,
+    146100
+   ]
+  },
+  "31246": {
+   "ad": "Sinope",
+   "yazi": 34138,
+   "soru": "Filozof Diogenes Sinop'tan neden ayrıldı?",
+   "metin": "Diogenes, Sinoplu bir sarrafın oğluydu ve kentten sikkelerle ilgili bir suç yüzünden ayrıldı. Antik yazarlar suçu kimin işlediğinde anlaşamaz: Kimi babasını, kimi Diogenes'i gösterir. Kentin gümüş sikkelerinden bazılarında babasınınkiyle aynı ad, Hikesios okunur. Bu kişinin gerçekten filozofun babası olup olmadığını bilmiyoruz.",
+   "variant": 14527,
+   "gorsel": [
+    114230,
+    114231
+   ]
+  },
+  "31260": {
+   "ad": "Zela",
+   "yazi": 34067,
+   "soru": "Sezar “Geldim, gördüm, yendim” sözünü Zile'de mi söyledi?",
+   "metin": "Söz Zile yakınındaki bir savaşı anlatır, ama antik yazarlar Sezar'ın onu savaş alanında söylediğini yazmaz. Romalı komutan Sezar, MÖ 47'de burada Pontos kralı Pharnakes'i kısa sürede yendi. Yazar Plutarkhos'a göre bu üç sözcüğü Roma'daki bir dostuna yazdı. Suetonius ise aynı sözün Roma'daki zafer geçidinde bir levhada taşındığını anlatır.",
+   "variant": 0,
+   "gorsel": []
+  },
+  "31681": {
+   "ad": "Tarsos",
+   "yazi": 34066,
+   "soru": "Kleopatra Tarsus'a nasıl geldi?",
+   "metin": "Romalı komutan Marcus Antonius, MÖ 41'de Mısır kraliçesi Kleopatra'yı yanına çağırdı. Kleopatra, o dönemde Tarsus'un içinden geçen ırmaktan gemiyle geldi. Yazar Plutarkhos'a göre geminin yelkenleri mor, kürekleri gümüştü. Halk onu görmeye koştu ve Antonius kent meydanında yalnız kaldı. Plutarkhos bunları yaklaşık 150 yıl sonra yazdığı için ayrıntıların ne kadarının gerçek olduğu bilinmiyor.",
+   "variant": 12830,
+   "gorsel": [
+    35848,
+    35849
+   ]
+  },
+  "32132": {
+   "ad": "Dardanos",
+   "yazi": 34116,
+   "soru": "Çanakkale Boğazı'na neden Dardanel de deniyor?",
+   "metin": "Dardanel adı büyük olasılıkla Boğaz'ın Asya kıyısındaki Dardanos kentinden gelir. Osmanlı döneminde Avrupalılar, Boğaz'ın iki yakasındaki kalelere bu adı veriyordu. Zamanla Boğaz'ın kendisi de böyle anıldı. Dardanos önemli bir barışa da sahne oldu: Romalı komutan Sulla ile Pontos kralı VI. Mithridates, MÖ 85'te savaşı bitirmek için burada buluştu.",
+   "variant": 23290,
+   "gorsel": [
+    115191,
+    115192
+   ]
+  },
+  "31544": {
+   "ad": "Kotyora",
+   "yazi": 57187,
+   "soru": "Onbinler Ordu'da kırk beş gün ne yaptı?",
+   "metin": "Onbinler, bir Pers prensi için savaşan Yunan paralı askerleriydi. Babil yakınındaki yenilgiden sonra yurtlarına dönerken MÖ 400'de Kotyora'ya, bugünkü Ordu'ya ulaştılar. Kent onlara kapılarını kapattı ve yiyecek satmadı. Askerler yiyeceği çevreden zorla aldı. Sinop'tan gelen elçilerle sertçe tartışıldı, sonunda uzlaşıldı. Bu günleri, ordunun komutanlarından Ksenophon anlatır.",
+   "variant": 0,
+   "gorsel": []
+  },
+  "30795": {
+   "ad": "Gangra",
+   "yazi": 57190,
+   "soru": "Çankırı'da Roma imparatoruna neden yemin edildi?",
+   "metin": "MÖ 3 yılının 6 Mart günü Gangra'da, yani bugünkü Çankırı'da halk, İmparator Augustus'a ömür boyu bağlı kalacağına ant içti. Bölge, son yerel kralın ölümünden sonra birkaç yıl önce Roma'ya bağlanmıştı. Yeminin metni taşa yazıldı ve bugüne ulaştı. Sözünden dönen kişi, kendisi ve bütün soyu için yıkım diliyordu.",
+   "variant": 57188,
+   "gorsel": [
+    153674,
+    153675
+   ]
+  },
+  "32020": {
+   "ad": "Prusa",
+   "yazi": 57191,
+   "soru": "Bursa adı nereden geliyor?",
+   "metin": "Bursa adı, kentin antik adı olan Prusa'dan gelir. Kurucusu için antik yazarlar iki ayrı kişiyi gösterir: Strabon Prusias adlı bir kralı, Plinius ise Kartacalı komutan Hannibal'ı. Hannibal, yaşamının son yıllarında gerçekten bu bölgedeydi ve kral I. Prusias'a sığınmıştı. Prusa, bugünkü Gemlik'te bulunan ve adı ona çok benzeyen Prusias ile karıştırılmamalıdır.",
+   "variant": 12087,
+   "gorsel": [
+    30561,
+    30562
+   ]
+  },
+  "31870": {
+   "ad": "Philomelion",
+   "yazi": 57192,
+   "soru": "Romalı devlet adamı Cicero Akşehir'de ne yaptı?",
+   "metin": "Cicero, MÖ 51'de vali olarak göreve giderken Philomelion'da, yani bugünkü Akşehir'de beş gün kaldı. Roma valisi aynı zamanda yargıçtı, bu yüzden burada halkın davalarına baktı. Yolculuğunu dostu Atticus'a yazdığı bir mektupta anlatır ve kendi yargıçlığını över. Kent halkının onun hakkında ne düşündüğünü bilmiyoruz.",
+   "variant": 3769,
+   "gorsel": [
+    26944,
+    26945
+   ]
+  }
+ }
+}

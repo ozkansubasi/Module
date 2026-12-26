@@ -140,6 +140,52 @@ class ModNumistrIlgiliHelper
         return $onbellek[$yol];
     }
 
+    /**
+     * 1.8.0: "Bu kentin hikâyesi" kayıtları (data/kent_hikayesi.json): [kent makalesi => ['yazi','soru','metin','variant','gorsel']].
+     * Bozuk ya da eksik kayıt atlanır. Kutuyu plg_content_numistr çizer; yazı yayında değilse kutu da çıkmaz.
+     */
+    public static function kentHikayeleri($yol = null)
+    {
+        static $onbellek = array();
+        $yol = $yol ?: __DIR__ . '/data/kent_hikayesi.json';
+
+        if (!isset($onbellek[$yol])) {
+            $j = is_file($yol) ? json_decode((string) file_get_contents($yol), true) : null;
+            $s = array();
+
+            foreach ((array) ($j['kent'] ?? array()) as $kent => $k) {
+                $yazi  = (int) ($k['yazi'] ?? 0);
+                $soru  = trim((string) ($k['soru'] ?? ''));
+                $metin = trim((string) ($k['metin'] ?? ''));
+
+                if ((int) $kent > 0 && $yazi > 0 && $soru !== '' && $metin !== '') {
+                    $s[(int) $kent] = array('yazi' => $yazi, 'soru' => $soru, 'metin' => $metin, 'variant' => (int) ($k['variant'] ?? 0),
+                        'gorsel' => array_values(array_filter(array_map('intval', (array) ($k['gorsel'] ?? array())))));
+                }
+            }
+
+            $onbellek[$yol] = $s;
+        }
+
+        return $onbellek[$yol];
+    }
+
+    /** Videosu ortak sayfalar: kent ↔ hikâye yazısı (iki yönde). Eşi olmayan sayfada yalnız kendisi. */
+    public static function videoSayfalari($id, array $hikayeler)
+    {
+        $ids = array((int) $id);
+
+        foreach ($hikayeler as $kent => $k) {
+            if ((int) $kent === (int) $id) {
+                $ids[] = (int) $k['yazi'];
+            } elseif ((int) $k['yazi'] === (int) $id) {
+                $ids[] = (int) $kent;
+            }
+        }
+
+        return array_values(array_unique($ids));
+    }
+
     /** [darphane => [ids]] → [id => [darphaneler]] */
     public static function tersHarita(array $h)
     {
@@ -672,7 +718,7 @@ class ModNumistrIlgiliHelper
      */
     public static function videolar($id, $dil)
     {
-        $id   = (int) $id;
+        $ids  = self::videoSayfalari($id, self::kentHikayeleri());   // 1.8.0: kent ↔ hikâye yazısı aynı videoyu gösterir
         $kisa = $dil === 'en-GB' ? 'en' : 'tr';
 
         try {
@@ -680,9 +726,8 @@ class ModNumistrIlgiliHelper
             $q  = $db->getQuery(true)
                 ->select($db->quoteName(array('youtube_id', 'bicim', 'baslik', 'aciklama', 'kunye', 'sure_sn', 'kucuk_resim', 'yayin_tarihi')))
                 ->from($db->quoteName(self::VIDEO_TABLO))
-                ->where($db->quoteName('makale_id') . ' = :id')
+                ->whereIn($db->quoteName('makale_id'), $ids)
                 ->where($db->quoteName('dil') . ' = :dil')
-                ->bind(':id', $id, ParameterType::INTEGER)
                 ->bind(':dil', $kisa, ParameterType::STRING)
                 ->order($db->quoteName('bicim') . ' = ' . $db->quote('video') . ' DESC, ' . $db->quoteName('yayin_tarihi') . ' DESC');
             $db->setQuery($q, 0, self::VIDEO_SINIRI);
