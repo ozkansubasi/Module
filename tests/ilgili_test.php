@@ -271,6 +271,9 @@ check('kent hikâyesi: görsel varsa sikke de var', !array_filter($kh, function 
 check('kent hikâyesi: dosya yoksa boş', $H::kentHikayeleri('/yok.json') === array());
 $bz = tempnam(sys_get_temp_dir(), 'kh'); file_put_contents($bz, '{"kent":{"5":{"yazi":0,"soru":"a","metin":"b"},"6":{"yazi":7,"soru":"a","metin":"b"},"8":{"yazi":9,"soru":"","metin":"b"}}}');
 check('kent hikâyesi: eksik kayıt atlanır', array_keys($H::kentHikayeleri($bz)) === array(6)); unlink($bz);
+check('kent hikâyesi: her kayıt iki parça + yer adı (uygulama kartları)', !array_filter($kh, function ($k) {
+    return count($k['parcalar']) !== 2 || implode(' ', $k['parcalar']) !== $k['metin'] || $k['ad'] === '' || $k['yer'] === ''; }));
+check('kent hikâyesi: tek parça metin de okunur', array_column($H::kentHikayeleri(__DIR__ . '/veri/kent_tek_parca.json'), 'parcalar', 'yazi') === array(7 => array('b')));
 check('ortak video: kent → yazı', $H::videoSayfalari(31246, $kh) === array(31246, 34138));
 check('ortak video: yazı → kent', $H::videoSayfalari(34138, $kh) === array(34138, 31246));
 check('ortak video: İngilizce kent → İngilizce yazı', $H::videoSayfalari(33663, $kh) === array(33663, 34099));

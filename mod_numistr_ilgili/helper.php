@@ -143,6 +143,8 @@ class ModNumistrIlgiliHelper
     /**
      * 1.8.0: "Bu kentin hikâyesi" kayıtları (data/kent_hikayesi.json): [kent makalesi => ['yazi','soru','metin','variant','gorsel','dil']].
      * 1.9.0: İngilizce kent sayfaları (kayıtta "dil": "en"; yoksa tr).
+     * 1.10.0: "metin" iki parçalı dizi olabilir. Kutu birleşik 'metin'i, uygulamadaki hikâye kartları (API 1.35.0)
+     * 'parcalar'ı kullanır; 'ad' ve 'yer' kartların başlık bilgisidir.
      * Bozuk ya da eksik kayıt atlanır. Kutuyu plg_content_numistr çizer; yazı yayında değilse kutu da çıkmaz.
      */
     public static function kentHikayeleri($yol = null)
@@ -157,12 +159,14 @@ class ModNumistrIlgiliHelper
             foreach ((array) ($j['kent'] ?? array()) as $kent => $k) {
                 $yazi  = (int) ($k['yazi'] ?? 0);
                 $soru  = trim((string) ($k['soru'] ?? ''));
-                $metin = trim((string) ($k['metin'] ?? ''));
+                $parca = array_values(array_filter(array_map('trim', array_map('strval', (array) ($k['metin'] ?? array()))), 'strlen'));
+                $metin = implode(' ', $parca);
 
                 if ((int) $kent > 0 && $yazi > 0 && $soru !== '' && $metin !== '') {
                     $s[(int) $kent] = array('yazi' => $yazi, 'soru' => $soru, 'metin' => $metin, 'variant' => (int) ($k['variant'] ?? 0),
                         'gorsel' => array_values(array_filter(array_map('intval', (array) ($k['gorsel'] ?? array())))),
-                        'dil' => ($k['dil'] ?? '') === 'en' ? 'en' : 'tr');
+                        'dil' => ($k['dil'] ?? '') === 'en' ? 'en' : 'tr', 'parcalar' => $parca,
+                        'ad' => trim((string) ($k['ad'] ?? '')), 'yer' => trim((string) ($k['yer'] ?? '')));
                 }
             }
 
